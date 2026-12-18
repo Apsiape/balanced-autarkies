@@ -1,0 +1,66 @@
+\section{Formal verification}\label{sec:formal}
+The formal proof of the reduction in Theorem~\ref{theorem:A} has an
+explicit hypothesis. In the notation of the \texttt{Hitting} library it is
+\[
+  \exists L:\mathbb N\to\mathbb N,\quad
+  \mathrm{Computable}(L)\ \land\ \forall d,\ \mathrm{DetectsAll}(d,L(d)).
+\]
+One computable radius function must work in every dimension. Given this
+hypothesis, \texttt{detection\_to\_maximum\_support} in
+\texttt{MaximumSupport.lean} proves correctness of the decision predicate,
+a bound of $(m+1)^2$ calls for deletion on $m$ rows and the existence of a
+quasi-maximal autarky whose support contains every balanced autarky's support.
+The proof uses classical choice.
+
+\medskip\noindent\textbf{Audited declarations.}
+Of the 134 targets, 62 belong to \texttt{Autarkies} and 69 to \texttt{Hitting}.
+The table gives selected names within those namespaces. The complete index
+in \texttt{anc/lean/Guide.md} links each target to its statement.
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Mathematical step & Selected Lean declarations\\
+\midrule
+Forests and blocks & \texttt{lemma\_2\_1}, \texttt{lemma\_2\_2}\\
+Equations \eqref{eq:A}, \eqref{eq:lift} and \eqref{eq:C} & \texttt{formulaA}, \texttt{row\_lift}, \texttt{Block.Gc\_mem\_Vspace}\\
+Decision and deletion & \texttt{theoremA\_decision}, \texttt{deletion\_calls\_le}\\
+Corollary~\ref{corollary:4.2}, integer witness & \texttt{corollary\_4\_2}, \texttt{exists\_integer\_witness}\\
+Theorem~\ref{thm:random}, adaptive error bound & \texttt{theorem\_4\_3\_eps}\\
+Theorem~\ref{thm:equiv}, oracle correctness & \texttt{Rows.theorem\_4\_5\_from\_qm}, \texttt{Rows.shorten\_correct}\\
+Faithful points and local constraints & \texttt{faithfulCenterExists}, \texttt{section5\_summary}\\
+Proposition~\ref{proposition:6.1}, infinite array & \texttt{proposition\_6\_1\_of\_not\_detectsAll}\\
+Theorem~\ref{theorem:A.1}, lower bound $4d$ & \texttt{theoremA1\_necessity}, \texttt{TheoremB\_L\_ge\_four\_mul}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent The namespace \texttt{LeanCoresBridge} contains three targets. The two
+equivalences in \texttt{TheoremBBridge.lean} relate both formulations of
+Theorem~\ref{theorem:B} to the hypothesis above. Their names are
+\texttt{theoremB\_iff} and \texttt{detection\_iff\_theoremB}. The third
+target is the conditional result in \texttt{MaximumSupport.lean}.
+
+\medskip\noindent\textbf{Scope.}
+The general hitting argument reaches Proposition~\ref{proposition:6.1}.
+The formal version of Lemma~\ref{lemma:5.2} bounds the row count.
+The paper also handles a bound on the column count. The rest of
+Sections~\ref{sec:infinite}--\ref{sec:orders} excludes the array, and
+Section~\ref{sec:effective} supplies the computable bound. These arguments,
+the upper bound in Theorem~\ref{theorem:A.1}, the translation to the
+Handbook conventions and the running times remain proofs on paper.
+The adaptive error estimate and the lower bound are independent of the
+detection hypothesis.
+
+\medskip\noindent\textbf{Reproduction.}
+Use Linux, Lean 4.35.0 and the two Lake manifests pinned to Mathlib revision
+\texttt{56a005855ea17e0b0958f73ec801ae140b0a1679}.
+With Python 3.10 or later, Git, curl and zstd, run
+\texttt{python3 anc/lean/verify.py -{}-cache} beside \texttt{main.tex}.
+Omit \texttt{-{}-cache} with compiled dependencies in place.
+The script builds both projects, audits the 131 names in \texttt{targets.txt}
+and the three additional names in \texttt{verify.py}, replays the modules
+with \texttt{leanchecker} and sends the exported declarations and their
+dependencies to Nanoda. The only permitted axioms are \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound}. A successful run ends
+with \texttt{Passed 134 audit targets.}

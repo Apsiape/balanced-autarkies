@@ -1,0 +1,12 @@
+Boolean coefficient comparisons = 7488
+arbitrary binary instances = 252
+direct complementary minors = 46674
+graphic instances = 252
+invertible section comparisons = 517
+local matrices = 63
+nonzero cube polynomials = 391
+nonzero-coordinate evaluations = 756
+shear and scaling entries = 20846
+singular evaluations = 239
+tagged grouped terms = 11703
+PASS

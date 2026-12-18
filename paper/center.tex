@@ -1,0 +1,250 @@
+\section{Finding the center of the hitting set}\label{sec:center}
+The rest of the proof has a different starting point. A test that misses a
+polynomial produces a matrix. Its diagonal entries force rank to grow,
+but its off-diagonal entries obey many local equations. Suppose misses occur
+at arbitrarily large orders. We will use those equations to recover a single
+rational formula for the entries off the diagonal. A pole of that formula
+would violate a differentiated equation. Without such poles, the formula
+would force the wrong rank on the diagonal.
+
+\smallskip\noindent\emph{Setup.}\enspace Work over a finite field $K$ of characteristic two and write
+$B(t)=D+\diag t$ as in Theorem~\ref{theorem:B}. An identity means a formal polynomial
+identity. We freely pass to larger fields. By Jacobi's identity, the polynomials spanning
+$\mathcal V_d(D)$ are the entries of the vector
+\[
+ F(t)=\big(\det(B(t))\cdot\det(B(t)^{-1}[I,J])\big)_{|I|=|J|\le d}.
+\]
+The empty minor equals one. The coordinates are multiaffine, meaning of degree at most one in
+each variable. The displayed product denotes the complementary determinant even at singular
+specializations.
+
+\smallskip\noindent\emph{Preserving all small minors.}\enspace
+Call a point $p$ \emph{faithful through order $L$} if $B(p)$ is invertible and each inverse
+minor of order at most $L$ that is nonzero as a rational function stays nonzero at $p$.
+
+\begin{lemma}\label{lemma:5.1}
+Let $S$ be a subset of a finite extension of $K$ with
+\[
+              |S|>2+\sum_{j=0}^{\min(n,L)}\binom nj^2 .
+\]
+There is a point in $S^n$ faithful through order $L$ with no coordinate
+equal to $0$ or $1$. For fixed $L$ we can construct a suitable extension
+and such a point in polynomial time.
+\end{lemma}
+
+\begin{proof}
+At a nonsingular specialization the value of a rational inverse minor
+is the corresponding minor of the numerical inverse. By Jacobi it is
+the complementary determinant divided by the full determinant.
+Keep all generically nonzero complementary determinants with at most
+$L$ deletions, including the full determinant for zero deletions. This list has length at most $\sum_{j\le L}\binom nj^2$. To recognize which
+determinants are nonzero after a partial assignment, each column offers its constant vector
+and, if still present, the unit vector multiplying its diagonal variable. Choose one vector
+per column. The determinant of those vectors is the coefficient of the monomial using exactly
+the chosen variable terms. Distinct choices give distinct monomials. Thus a nonzero
+coefficient exists precisely when there is an independent transversal, computable by linear
+matroid intersection \cite[Theorem 41.4]{schrijver}.
+
+Fix one more variable. Each retained determinant excludes at most one value, since an affine
+polynomial in this variable over the remaining polynomial ring cannot vanish at two distinct
+constants unless it is zero. Try more values than the list length, allowing two extra values
+for the optional exclusions. Keep a value preserving all tests. Repeat. If the base field is
+too small, take an extension of least sufficient degree. Its size is at most the square of the
+target size, so exhaustive irreducibility tests suffice. When the base
+field is already large, enumerate just the required number of distinct
+elements in the input representation of the finite field.
+\end{proof}
+
+
+\smallskip\noindent\emph{Why a faithful point alone can fail.}\enspace
+Take $\omega\in\FF_4\setminus\{0,1\}$ and
+\[
+ B(t)=\begin{pmatrix}1+t_1&1\\1&\omega+t_2\end{pmatrix}.
+\]
+At the origin the determinant and every entry are nonzero. Thus the origin
+is faithful through every order. Yet the combination
+\[
+ \det B(t)+\omega B_{11}(t)+B_{22}(t)+(\omega+1)B_{12}(t)=t_1t_2
+\]
+vanishes there and after changing either coordinate alone. We have to bound
+how many coordinates a combination can force us to change together.
+
+\subsection{From a failed test to the constant polynomial}\label{sec:local}
+For $T\subseteq[n]$ put $x^T=\prod_{j\in T}x_j$. Multiaffinity gives
+\[
+ [x^T]f(p+x)=\partial_T f(p)=\sum_{U\subseteq T}f(p+\one_U).
+\]
+Each proper submonomial occurs an even number of times in the sum. If a nonzero query $f$
+vanishes on $\mathcal H_D(p)$, choose a minimum-size support $H$ with nonzero coefficient in
+$f(p+x)$. Then $h=|H|>L$. Setting $x$ to zero off $H$ leaves exactly $c\,x^H$, $c\ne0$.
+
+\smallskip\noindent\emph{A local change of coordinates.}\enspace
+For a nonsingular matrix $B_0$, let $Y_0=B_0^{-1}$, let $E$ embed the coordinates of a set
+$S$, put $R=E^\top Y_0E$ and write $X=\diag(x_i:i\in S)$. For $B'=B_0+EXE^\top$ the
+determinant and inverse identities are
+\[
+ g=\det(I+RX)=\frac{\det B'}{\det B_0},\qquad W=X(I+RX)^{-1},
+\]
+\[
+ B'^{-1}=Y_0-Y_0EW E^\top Y_0,\qquad
+ W=E^\top B_0(Y_0-B'^{-1})B_0E .
+\]
+Each of $W$ and $B^{\prime -1}$ is thus an affine function of the other. Expanding minors by
+multilinearity and Cauchy--Binet in each direction, the updated complementary determinants
+span exactly
+\[
+ \calP_d(R)=\operatorname{span}\{g\det W[U,V]: |U|=|V|\le d\}.
+\]
+For $w_i=1/x_i$, Jacobi gives the polynomial generators in another form,
+\[
+ g\det W[U,V]=x^S\det(R+\diag w)[S\setminus V,S\setminus U].
+\]
+
+\smallskip\noindent\emph{Reciprocal variables.}\enspace
+Set $S=H$, $Y=B(p)^{-1}$ and $M=Y[H,H]$. Dividing the surviving monomial by $c\,x^H$ shows
+that $1\in\mathcal V_d(M)$ in variables $w$. Now put $Z=(M+\diag w)^{-1}$ with $w$
+independent. Make a further diagonal increment on any subset $S\subseteq H$. The constant
+identity persists, so the same calculation gives
+\[
+                  1\in\calP_d(Z[S,S])\quad\text{for every } S\subseteq H
+\]
+over the function field in $w$. We have converted a high-order failure into a property on
+every small set.
+
+\subsection{The rank increase forced by faithfulness}\label{sec:rankinc}
+Two properties of $Z$ will drive the proof. The first comes from the point $p$ chosen before
+we knew the set $H$. The second, established in Section~\ref{sec:linear}, comes from the
+constant polynomial we just obtained.
+
+\begin{lemma}\label{lemma:5.2}
+Let $I,J\subseteq H$ be disjoint. If $\min(|I|,|J|)\le L$, then
+$\rk Z[I,J]=\rk M[I,J]$. The
+equality remains true if we first restrict $M$ to any principal submatrix containing $I\cup J$
+and take the corresponding shifted inverse.
+\end{lemma}
+
+\begin{proof}
+It suffices to compare vanishing of all square subminors. For equal-sized $I,J$, expand the
+complementary determinant of $M+\diag w$ for $Z[I,J]$. With $U=H\setminus(I\cup J)$ its
+numerator is
+\[
+              \sum_{T\subseteq U}\det M[I\cup T,J\cup T]\;w^{U\setminus T}.
+\]
+Indeed deleting rows $J$ and columns $I$ leaves the unmatched rows $I$ and columns $J$.
+Choosing all possible diagonal variables leaves precisely $\det M[I,J]$.
+
+If the latter minor vanishes, the inverse minor $B(t)^{-1}[I,J]$ has identically zero
+determinant by faithfulness at $p$. In its complementary determinant, increment the diagonal
+entries in $T$ from their values at $p$. The coefficient of the full product of these
+increments is
+\[
+             \det B(p)\cdot\det Y[I\cup T,J\cup T]
+\]
+by deleting the corresponding rows and columns and applying Jacobi. This coefficient must be
+zero. Since $M=Y[H,H]$, all the terms in the first display vanish. The argument works
+unchanged for any smaller set of optional diagonal variables. For rectangular
+blocks every square subminor has order at most $\min(|I|,|J|)$, so
+the same test compares their ranks.
+\end{proof}
+
+\smallskip\noindent\emph{Adding one index on both sides.}\enspace
+For $i\notin I\cup J$ we have $Z_{ii}\ne0$, as the complementary principal determinant
+contains the full product of its own diagonal variables. The Schur complement at $Z_{ii}$ is
+the inverse of the principal matrix obtained by removing $i$ from $M+\diag w$. Its $I,J$ block
+has the same rank as $Z[I,J]$ by the lemma. Consequently
+\[
+            \rk Z[I\cup\{i\},J\cup\{i\}]=1+\rk Z[I,J].\tag{1}\label{eq:1}
+\]
+For this finite conclusion the quantifiers are
+\[
+ I,J\subseteq H,\quad I\cap J=\varnothing,\quad
+ \min(|I|,|J|)\le L,\quad i\in H\setminus(I\cup J).
+\]
+The bound applies before adjoining $i$. In particular the Schur complement
+does not require faithfulness through order $L+1$.
+Later we will see that any description of off-diagonal entries as a finite sum of products
+must give the wrong value at the diagonal. This is exactly where~\eqref{eq:1} is used.
+
+\subsection{A local system of linear constraints}\label{sec:linear}
+Choose $b$ so large that $\sum_{j=0}^d\binom bj^2<2^b$. This is possible because $d$ is fixed.
+For any $b$-set $S$ put $R=Z[S,S]$. Let $Q(R)$ have as rows the coefficient vectors of the
+generators of $\calP_d(R)$ from Section~\ref{sec:local}, with one column for each squarefree
+monomial. Its row space contains $1$ and has dimension less than $2^b$.
+
+\begin{lemma}\label{lemma:5.3}
+For some $i\in S$ there is a matrix $K$, supported on $S\times S$ and extended by zeros
+elsewhere, satisfying
+\[
+       K_{ii}=1,\qquad
+       \diag(ZK)=\diag(KZ)=\diag(ZKZ)=0.\tag{2}\label{eq:2}
+\]
+Here $\diag$ of a square matrix denotes its vector of diagonal entries. In particular the last
+equation holds at \emph{every} label of $H$.
+\end{lemma}
+
+\begin{proof}
+Think of the row space as a space of polynomials in $x$. Write $E_{ij}$ for a matrix unit. Two
+operations follow from the complementary determinants in Section~\ref{sec:local}.
+\begin{itemize}
+\item Scaling row $j$ or column $j$ of $R$ by $a\ne0$ replaces $x_j$ by $ax_j$ in each
+generator, up to a nonzero scalar depending on the generator. This follows by factoring the
+scaling out of $R+\diag(x^{-1})$.
+\item Adding $u E_{ii}$ to $R$ acts on every generator $q$ by
+\[
+ q(x)\longmapsto (1+ux_i)\,q(x_1,\ldots,x_i/(1+ux_i),\ldots).
+\]
+\end{itemize}
+Suppose $x^T=aQ(R)$ with a rational coefficient row $a$ in the field of the $w$'s.
+Differentiating in $w_\ell$ shows that $a\,dQ_R[V]$ belongs to the row space for
+$V=Z[S,\ell]Z[\ell,S]$. Indeed the other term is $(\partial_\ell a)Q(R)$, and the derivative
+of an inverse has positive sign in characteristic two. The scaling formula gives the same
+membership for $V=E_{jj}R$ or $RE_{jj}$, since the derivative of a scaled monomial is a scalar
+multiple of that monomial.
+
+If $E_{ii}$ belongs to the span of these directions and $i\notin T$, the second operation now
+gives $x^{T\cup\{i\}}$ in the row space by differentiating at $u=0$. If every $E_{ii}$
+belonged to the span, starting with $1$ we could generate all $2^b$ monomials. Choose an
+exceptional $i$ and separate $E_{ii}$ from the span by $V\mapsto\operatorname{tr}(KV)$, with
+value one there. Pairing with the three types of directions gives exactly~\eqref{eq:2}.
+\end{proof}
+
+\subsection{Persistence under diagonal updates}\label{sec:persistent}
+Although $K$ in~\eqref{eq:2} can depend on the whole matrix, it has only $b^2$ potentially
+nonzero entries. Choose a basis of the equations and a nonsingular pivot submatrix. Set free
+entries to zero and solve. Each entry of the resulting $K$ is a rational function of $Z$ using
+at most $b^2$ additional labels, one per pivot equation. The coefficients of these rational
+functions are in the prime field $\FF_2$.
+
+\smallskip\noindent\emph{Formal diagonal increments.}\enspace
+For a finite set of labels $T$, a diagonal increment $\Delta$ supported on $T$ changes the
+principal subarray $Z_T=Z[T,T]$ to
+\[
+                  Z'_T=(I+Z_T\Delta)^{-1}Z_T.
+\]
+This follows by the inverse update formula. We can include other labels in $T$ with increment
+zero. At a single label $\ell$ the update is
+\[
+      Z'_{uv}=Z_{uv}+\frac{t}{1+tZ_{\ell\ell}}\,Z_{u\ell}Z_{\ell v}.
+\]
+The inverse exists at zero increment. Any prime-field polynomial equality in these entries
+remains valid after the update, because the original diagonal $w$ is a tuple of indeterminates
+and we can substitute $w+\Delta$ in the identity.
+
+In particular the chosen pivot formula continues to solve~\eqref{eq:2} if we evaluate it on
+the updated entries. Clear its denominator before using persistence. The denominator remains
+nonzero as a rational function since it is nonzero at zero increment. Thus it is the \emph{formula} for the
+solution that persists. Holding the numerical entries of $K$ fixed while
+differentiating would omit terms that we must account for in
+Section~\ref{sec:quadratic}.
+
+\smallskip\noindent\emph{Walk expansion.}\enspace
+Expand the inverse in a formal power series. The coefficient of a product of distinct
+increment variables in $Z'_{uv}$ is the sum of products along walks from $u$ to $v$ visiting
+the prescribed internal labels exactly once, in any order. With two such labels $a,b$ the
+coefficient is
+\[
+                Z_{ua}Z_{ab}Z_{bv}+Z_{ub}Z_{ba}Z_{av}.
+\]
+Equivalently, each differentiation inserts one new label in one edge of a walk. No division by
+a factorial is involved. Section~\ref{sec:orders} uses this observation to isolate a single
+term of a differentiated identity.

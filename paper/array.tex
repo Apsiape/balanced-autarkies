@@ -1,0 +1,204 @@
+\section{From finite counterexamples to an infinite array}\label{sec:infinite}
+The preceding construction gives a matrix with a rank increase and many
+local equations. To see why size matters, imagine describing its off-diagonal
+entries by $Z_{ij}=\sum_{\nu=1}^s g_\nu(i)h_\nu(j)$. Such a formula bounds
+the rank of every block on disjoint row and column sets by $s$. If the bound
+is attained on a block and the formula also gives the right diagonal at a
+fresh label, adding that label cannot increase rank. This is precisely the
+conflict with~\eqref{eq:1} that the next three sections exploit. Passing to an infinite array lets us use as many fresh labels as
+needed while keeping the same equations on the old ones.
+
+\begin{proposition}\label{proposition:6.1}
+If tests as in Section~\ref{sec:local} fail for arbitrarily large $L$ at points faithful
+through order $L$, then there is an array $Z$ indexed by the rational order, over an
+algebraically closed field of characteristic two, with the following properties.
+\begin{enumerate}
+\item \emph{Rank.} Equation~\eqref{eq:1} holds for all disjoint finite $I,J$ and a fresh $i$.
+\item \emph{Local constraints.} In every ordered $b$-set $S$, the same position serves as $i$
+in~\eqref{eq:2}. A single $K$ for that $S$ solves all its equations at all labels.
+\item \emph{Persistence.} Every polynomial equality over $\FF_2$ in finitely many entries
+survives independent diagonal increments on any finite set, as in Section~\ref{sec:persistent}.
+\item \emph{Order indiscernibility.} The truth of a prime-field polynomial equality on an
+ordered finite subarray depends only on the order of its labels.
+\end{enumerate}
+All products use finite subarrays or a factor of finite support.
+\end{proposition}
+
+\begin{proof}
+We give the compactness argument explicitly. A \emph{test} is a polynomial
+over $\FF_2$ in the entries of an ordered square subarray of a specified
+finite size. Index our approximations by pairs $(F,\mathcal Q)$, with
+$F\subset\mathbb Q$ and $\mathcal Q$ a set of tests, both finite.
+Order the pairs by inclusion in both coordinates.
+
+\smallskip\noindent\emph{Finite approximations.}\enspace
+Put $q=|F|$. In a large failed test choose one successful position for
+each ordered $b$-set using Lemma~\ref{lemma:5.3}. Use these positions as
+colors. Also color each increasing tuple of each relevant size by the truth
+values of the tests of that size in $\mathcal Q$. Successive applications
+of finite Ramsey \cite[\S1.2]{ramsey} give a common homogeneous set of size $q$,
+provided the starting set is large enough. Choose the failure order $L$
+above that threshold and at least $q$, so $|H|>L$ suffices.
+
+Relabel the selected indices increasingly by $F$. The rank assertions
+on $F$ follow from~\eqref{eq:1}. The matrix $K$ attached to each $b$-set
+is supported there, so its equations still hold at all retained labels.
+Persistence survives restriction by setting unused increments to zero.
+The distinguished position is common to all $b$-sets. If $q<b$, pick any
+position. Extend every array by zero outside its finite domain.
+
+\smallskip\noindent\emph{Passage to one field.}\enspace
+Choose an ultrafilter containing every tail of this directed set
+\cite{marker}. Take the product of the fields of the approximations,
+identifying two sequences if they agree on a set in the ultrafilter.
+This quotient is a field. A nonzero class has an inverse obtained by
+inverting each nonzero coordinate and using zero elsewhere. A polynomial
+in finitely many entries vanishes exactly when it vanishes on a set in
+the ultrafilter. The same transfer holds for fixed finite ranks, by the
+criterion using minors.
+
+Take the classes of the entries of $Z$ and, for every fixed $S$, of its
+witness $K^S$ (using zeros before $S$ is present). Exactly one of the
+finitely many positions occurs on a set in the ultrafilter. For that
+position every equation of~\eqref{eq:2} holds at every fixed label.
+The same $K^S$ works for all labels. To transfer persistence, clear the
+update denominator, which has constant term one. For each fixed test only
+finitely many coefficient identities in the increments remain.
+Finally, any two tuples and any test comparing them are present on a
+tail, giving order indiscernibility. Passing to the algebraic closure
+preserves all these assertions.
+\end{proof}
+
+\subsection{Two sets of fixed labels}\label{sec:anchor}
+There is a reason for indexing the array by the rationals. In any gap between fixed labels we
+can insert as many new labels as we wish, in any prescribed order. We will describe the data
+attached to a single variable label $i$ by a fixed finite tuple. All labels used to define the
+tuple will stay outside a smaller gap.
+
+Choose two disjoint anchor sets $A_1,A_2$ of $b-1$ labels each. Place them on the two sides of
+a common open interval so that any label $i$ in this interval occupies the distinguished
+position in $S_a=A_a\cup\{i\}$, for $a=1,2$ (Figure~\ref{fig:3}).
+
+\par\medskip
+\noindent\begin{minipage}{\linewidth}
+\captionsetup{type=figure}
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\fill[black!5,rounded corners=4pt] (4.1,-.64) rectangle (8.9,.64);
+\draw[ar] (-.35,0)--(13.8,0);
+\foreach \x/\v in {.35/1,2.5/2,9.8/3,11.9/4}{
+ \node[first,minimum size=5mm,font=\scriptsize] at (\x,0) {$a_{\v}$};}
+\foreach \x/\v in {1.4/1,3.54/2,10.85/3,12.95/4}{
+ \node[second,minimum size=5mm,font=\scriptsize] at (\x,0) {$b_{\v}$};}
+\node[vertex,minimum size=5.5mm] at (6.5,0) {$i$};
+\node[tag] at (6.5,1.05) {Variable label};
+\node[lab] at (6.5,-1.04) {One common gap};
+\draw[decorate,decoration={brace,amplitude=4pt},black!65] (.04,.5)--(3.85,.5);
+\draw[decorate,decoration={brace,amplitude=4pt},black!65] (9.5,.5)--(13.25,.5);
+\node[lab] at (1.94,.99) {Two labels of each set};
+\node[lab] at (11.33,.99) {Two labels of each set};
+\end{tikzpicture}
+\caption{An illustration with $b=5$ and the third position distinguished. The $a$'s form $A_1$, the $b$'s form $A_2$. In either set augmented by $i$, the rank of $i$ in the order is three. The proof also allows an extreme position.}\label{fig:3}
+\end{minipage}\par\medskip
+
+\begin{lemma}[A common interval for the pivots]\label{lem:pivots}
+There is an open subinterval and a finite label set $B$ disjoint from it,
+containing both anchor sets, with the following property. For $i$ in this
+interval each solution $K_i^a$ may be chosen by a fixed rational formula in
+\[
+               Z[B,B],\qquad Z_{ii},\qquad Z[i,B],\qquad Z[B,i].
+\]
+The two formulas have prime-field coefficients and persist under all finite
+diagonal updates.
+\end{lemma}
+\begin{proof}
+Choose a sample $i_*$ in the original gap. For each anchor group form the
+augmented rows of~\eqref{eq:2}, using the $b^2$ entries of the supported
+matrix as unknowns. Select a basis of the augmented rows. Since the system
+is consistent, these rows also have independent coefficient parts. Choose
+a nonsingular square coefficient minor on the selected rows, put the other
+unknowns equal to zero, and solve.
+
+Each selected row mentions, beyond the support, at most the label of one
+diagonal equation. Put all such witnesses for both choices, other than $i_*$
+itself, into $B$ along with the anchors. This is finite. Take an open interval
+about $i_*$ avoiding $B$. A witness equal to $i_*$ is part of the variable
+position and moves with it. No witness needs to be displaced past another label.
+
+Replace $i_*$ by $i$ anywhere in this interval. The chosen minors stay
+nonzero by order indiscernibility. To see that the selected rows still span,
+append any one equation at a label $j$. If $j$ is in $B$ or equals $i$, use
+the corresponding label at the sample. Otherwise use density of the rational
+order to place a new $j_*$ in the same gap relative to $B\cup\{i_*\}$ as $j$
+occupies relative to $B\cup\{i\}$. Every minor testing an increase of augmented
+rank is a prime-field polynomial in this ordered subarray. Such an increase
+would therefore already have occurred at the sample, which is impossible.
+The same argument handles equations with no outside index.
+
+Clear the pivot determinant from each resulting equation before applying
+persistence. The determinant retains a nonzero constant term under the update.
+Dividing back gives the asserted rational solutions, evaluated on the
+\emph{updated} entries.
+\end{proof}
+
+For every further label $j$ in the gap we have two equations $(ZK_i^aZ)_{jj}=0$. The pivot
+formulas for $K_i^a$ involve $i$ and the fixed labels only. Thus $Z_{ij},Z_{ji}$ will be the
+only genuinely two-label quantities in either equation. It is essential that the two anchor
+sets be disjoint. Section~\ref{sec:boundedrank} uses this if the equations coincide.
+
+\subsection{Making the vertex parameters independent}\label{sec:generic}
+We recall the algebraic geometry needed to interpret the entries as functions. All algebraic
+closures are taken in a sufficiently large algebraically closed overfield. We use $k$ for a
+field of constants in the rest of the array argument, independently of the deficiency
+parameter in Theorem~\ref{theorem:A}.
+
+\smallskip\noindent\emph{Generic points in this proof.}\enspace
+The \emph{locus} of a tuple over a field is the irreducible algebraic set defined by all
+polynomial equations it satisfies over that field. The tuple is then a generic point of its
+locus. The dimension equals its transcendence degree. For an irreducible variety over an
+algebraically closed field, independent generic points are generic on the product.
+Consequently a rational equality verified on such a tuple holds as a function identity. We
+will evaluate it later at special tuples only where the relevant terms are regular.
+
+\begin{lemma}[Independent vertex data]\label{lem:generic}
+Let $x_i=(Z_{ii},Z[i,B],Z[B,i])$ in a fixed order. After enlarging the field
+generated by $Z[B,B]$ to an algebraically closed field $k$ and choosing an
+infinite increasing sequence in the interval, these tuples are independent
+generic points of one irreducible variety over $k$. One may first add any
+finite number of fixed labels outside a smaller gap to $B$.
+\end{lemma}
+\begin{proof}
+Start over $k_*=\FF_2(Z[B,B])$. For $r$ increasing labels the polynomial
+relations among their tuples over $k_*$ depend only on $r$. Indeed after
+clearing denominators these are prime-field relations on the ordered array
+including $B$. Let $\rho(r)$ be the common transcendence degree, with
+$\rho(0)=0$. Apply submodularity to two $(r+1)$-subsets meeting in $r$
+labels. Then
+\[
+             \rho(r+2)+\rho(r)\le 2\rho(r+1).
+\]
+Thus the successive differences stabilize at an integer $m\ge0$.
+
+Choose an increasing sequence and adjoin to $k_*$ a prefix long enough to
+reach this stable range. Call the resulting field $k_1$ and put $k=\acl(k_1)$.
+Every $q$ remaining tuples have transcendence degree $qm$ over $k_1$, hence
+also over $k$. All individual tuples have one locus over $k_1$, again by
+clearing denominators, this time including the prefix. After base change to
+$k$ this locus has finitely many irreducible components, each of dimension
+$m$. Every remaining tuple is generic on one such component by its dimension.
+Choose infinitely many on the same component $X$. The product $X^q$ is
+irreducible over $k$ and has dimension $qm$. A locus of that dimension
+inside it is the entire product. This proves joint genericity for every
+finite selection.
+\end{proof}
+
+We may replace $X$ by a normal projective model of its function field.
+Each coordinate of $x_i$ now denotes a rational function evaluated at the
+corresponding generic point. In particular $Z_{ii}=d(x_i)$ with $d\ne0$
+by~\eqref{eq:1}. Throughout, $k$ contains fixed data and a finite prefix.
+It does not contain a chosen moving vertex as an additional parameter.
+
+Passing to a normal projective model means taking the normalization of a projective closure.
+This leaves the function field unchanged. We need projective coordinates to describe a divisor
+by equations in Section~\ref{sec:loci}, and regularity in codimension one to handle poles.
+Standard background is in \cite[I, \S4 and II, \S\S3, 6]{hart} and \cite[Tag 031T]{stacks}.

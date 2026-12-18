@@ -1,0 +1,4 @@
+Affine tests with zero or one surplus row: 10449
+Cube evaluations: 78489
+Evaluations with a zero coordinate: 68040
+All lifted sums agree and all polynomials lie in the required minor span.

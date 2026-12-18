@@ -1,0 +1,3 @@
+GF(16) checks passed. Each matrix has 70 nonzero square minors including the empty minor.
+Values on the Boolean cube in lexicographic order: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 10]
+GF(8) candidates surviving through orders 1, 2, 3, 4: [288120, 1224, 0, 0]

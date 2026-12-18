@@ -1,0 +1,4 @@
+Checked pencils 89
+Complementary determinant identity comparisons 5902
+Hitting set points across pencils 1545
+All order-one rank comparisons passed.

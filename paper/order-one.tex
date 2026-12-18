@@ -1,0 +1,282 @@
+\section{A sharp bound for first-order inverse minors}\label{sec:depth}
+We give a direct proof in the case of a single row and column deletion.
+
+\begin{theorem}\label{theorem:A.1}
+In characteristic two, for $d=1$ derivatives through order four suffice, and only nonzero
+inverse minors of orders one and two need to be preserved. Four is necessary over sufficiently
+large binary fields for a guarantee at every faithful point. For arbitrary deletion order $d$,
+a guarantee at every faithful point requires order at least $4d$.
+\end{theorem}
+
+\smallskip\noindent\emph{Directional derivatives of principal minors.}\enspace
+Let \(Y=B(p)^{-1}\), at a point preserving all nonzero inverse minors of orders one and two.
+Write the query divided by $\det B(t)$ as $c+\operatorname{tr}(CB(t)^{-1})$,
+and put \(H=YCY\).
+Assume its numerator vanishes at \(p\). If \(X=\operatorname{diag}(x)\) then, with the natural
+substitution \(Y(x)=(Y^{-1}+X)^{-1}\), the inverse update formula gives
+\[
+ \begin{aligned}\det(I+YX)(c+\operatorname{tr}(C Y(x)))
+   &= \det(I+YX)\operatorname{tr}\bigl(H X(I+YX)^{-1}\bigr)
+   \\&= [z]\det(I+(Y+zH)X).\end{aligned}
+\]
+Thus, up to the common nonzero \(\det B(p)\), every coefficient at \(x^S\) of the translated
+numerator is the directional derivative \([z]\det (Y+zH)[S,S]\). Suppose these vanish for
+\(|S|\le4\).
+
+The support of \(Y\) is reflexive and transitive. Reflexivity holds by the symbolic diagonal
+terms, and transitivity follows by varying any one diagonal at \(h\). Via a rational
+reparametrization this replaces \(Y\) by
+\[
+ Y'=Y+uY_{:h}Y_{h:}.
+\]
+An entry initially zero must stay zero. Thus $Y_{ih}Y_{hj}\ne 0$ implies $Y_{ij}\ne 0$. The
+first and second order tests give \(H_{ii}=0\) and \(H_{ij}Y_{ji}=H_{ji}Y_{ij}\). Consequently
+any contributing permutation cycle in a directional determinant term lies in a single strongly
+connected component. Indeed the cycle containing the differentiated edge \(i\to j\) has a
+nonzero return path, hence \(Y_{ji}\ne0\), which forces \(Y_{ij}\ne0\) if \(H_{ij}\ne0\).
+Other cycles use only \(Y\). It suffices to prove that all directional principal minors vanish
+inside each component, since permutations factor across components.
+
+\smallskip\noindent\emph{Triangle sums.}\enspace
+Work now on one component, so \(Y\) has no zero entries. The identities of order-two minors
+that vanish initially persist under all successive independent formal updates on the
+component. This follows from the choice of \(p\), since an update internal to a submatrix
+depends only on that submatrix. Independent row and column scalings of \(Y,H\) preserve the
+hypotheses, and rescale the update parameters. For distinct labels write
+\[
+ \lambda_{ij}=H_{ij}/Y_{ij}=\lambda_{ji},\qquad
+ L_{ijk}=\lambda_{ij}+\lambda_{jk}+\lambda_{ki}.
+\]
+A triangle is balanced when the two directed cycle products agree. By determinant expansion
+the third-order tests force $L_T=0$ on each unbalanced triangle. In general, on a three- or
+four-set, after all smaller tests have vanished, sum over undirected Hamiltonian cycles. Each
+contributes its edge sum of $\lambda$ times the sum of the two directed products. Indeed fixed
+points and transpositions have zero derivative, and the terms with a three-cycle and a fixed
+point vanish in pairs by the triangle tests.
+
+\subsection{Triangles with nonzero sums}\label{sec:triangles}
+Adding $\alpha_i+\alpha_j$ to each $\lambda_{ij}$ leaves all cycle sums unchanged. Call a
+triangle stable if it remains balanced under arbitrary independent diagonal updates. This is
+equivalent to balance at the generic diagonal since denominators are nonzero at zero update.
+We prove that $L_T\ne0$ implies stability.
+
+\smallskip\noindent\emph{Normalization and attachment.}\enspace
+Fix \(T=\{i,j,k\}\) with \(L_T\ne0\). Normalize by row and column scaling to
+\(Y_{ka}=Y_{ak}=1\) for \(a\ne k\) and by a coboundary to \(\lambda_{ka}=0\). Write
+\(a_{rs}=Y_{rs}\) below. Then \(\lambda_{ij}=L_T\ne0\), and \(a_{ij}=a_{ji}=z\) by balance.
+Any pair \(a,b\ne k\) with \(a_{ab}\ne a_{ba}\) has \(\lambda_{ab}=0\).
+
+An outside vertex \(h\) is called attached to \(t\in T\) if its row on \(T-\{t\}\) is
+proportional to that of \(t\), and its column on those labels likewise. The two nonzero
+factors may differ. All such proportionalities persist, as they are order-two minor
+identities. Let \(U\) comprise the outside vertices not attached to any member of \(T\).
+
+Here are the triangle and four-set calculations needed for this definition. They also apply to
+any other pair with nonzero \(\lambda\) in place of \(i,j\), with the same normalized pivot
+\(k\).
+\begin{itemize}
+\item If \(a_{ih}\ne a_{hi}\) and \(a_{jh}\ne a_{hj}\), then the triangle on \(i,j,h\) gives
+\(a_{ih}a_{hj}=a_{hi}a_{jh}\). The four-set with \(k\) gives \(a_{ih}+a_{hi}=a_{jh}+a_{hj}\)
+after division by \(\lambda_{ij}z\). The common sum is nonzero, so \(a_{ih}=a_{jh}\) and
+\(a_{hi}=a_{hj}\). Thus \(h\) is attached to \(k\).
+\item If \(a_{ih}\ne a_{hi}\) but \(a_{jh}=a_{hj}\), that triangle is unbalanced, giving
+\(\lambda_{jh}=\lambda_{ij}\). The four-set yields
+\((a_{ih}+a_{hi})\lambda_{ij}(z+a_{jh})=0\). Thus \(a_{jh}=a_{hj}=z\), so \(h\) is attached to
+\(i\). Exchanging \(i,j\) gives the other case.
+\end{itemize}
+It follows that each \(h\in U\) has
+\[
+ a_{ih}=a_{hi}=b_h,\qquad a_{jh}=a_{hj}=c_h,\qquad
+ b_h,c_h,z\ \text{pairwise distinct}.
+\]
+The distinctness follows exactly from the three excluded attachments in the symmetric case.
+
+\smallskip\noindent\emph{Persistent rank-one rectangles.}\enspace
+We frequently use the following consequence of persistent rank-one rectangles. If rows \(e,f\)
+are proportional on two columns \(a,b\), with nonzero entries, then after an update at an
+outside \(w\) the determinant of this rectangle is still zero. Hence either the same row
+proportion holds at column \(w\), or row \(w\) on \(a,b\) is proportional to row \(f\). Indeed
+the updated rectangle is a sum of two rank-one matrices. The transposed implication also holds.
+
+For a vertex \(h\) attached to \(t\), both row and column proportionalities with \(t\) extend
+to every \(w\in U\). Otherwise the above rectangle rule on rows \(h,t\) and columns
+\(T-\{t\}\), or its transpose, would give proportionality of \(w,t\) there. The symmetric
+entries on \(T\cup\{w\}\) make either proportionality equivalent to attachment, a
+contradiction.
+
+\subsection{Preserving the triangle}\label{sec:stable}
+Partition \(U\) into classes by the profile \((b_h,c_h)\). We show that entries between
+different classes are symmetric and constant across each pair of classes.
+
+First suppose \(\ell,m\in U\) have \(a_{\ell m}\ne a_{m\ell}\). If at least one among
+\(\lambda_{i\ell},\lambda_{im}\) is nonzero, apply the second triangle calculation above to
+this nonzero pair and the other label. It gives \(b_\ell=b_m\). Analogously either nonzero
+\(\lambda\) involving \(j\) gives \(c_\ell=c_m\). Either equality forces the other, by the
+rectangle rule. For example if \(b_\ell=b_m\), rows \(i,k\) agree up to scale \(b_\ell\) on
+columns \(\ell,m\), and this scale fails in column \(j\) because \(z\ne b_\ell\). Thus
+\(c_\ell=c_m\).
+
+In the remaining case the four cross \(\lambda\)'s just considered vanish. Also
+\(\lambda_{\ell m}=0\). The four-set \(i,j,\ell,m\) yields
+\[
+ \lambda_{ij}z(a_{\ell m}+a_{m\ell})(b_\ell c_m+b_m c_\ell)=0 .
+\]
+Its last factor vanishes and is an order-two minor. It stays zero under the update at \(k\),
+which adds a common \(u\) to all four entries. Hence \(b_\ell+c_\ell=b_m+c_m\). Together with
+proportionality and \(b_\ell\ne c_\ell\) this gives identical profiles. Thus different classes
+interact symmetrically.
+
+If \(\ell,m\) have the same profile and \(w\) has another, rows \(\ell,m\) agree on \(i,j,k\).
+The rectangle rule on these rows and columns \(i,k\) or \(j,k\), choosing the differing
+profile coordinate, forces \(a_{\ell w}=a_{mw}\). The same holds for columns. This proves
+constancy between classes.
+
+\smallskip\noindent\emph{Updating distinct classes.}\enspace
+Set \(W=T\cup U\), with each member of \(T\) in its own singleton class and all other classes
+as above. For labels in distinct classes \(A,B\) the matrix on \(W\) has a representation
+\[
+ Y_{ab}=r_a c_b s_{AB},\qquad s_{AB}=s_{BA},
+\]
+initially with all \(r_a,c_b=1\). This representation persists under every independent update.
+In fact, for \(h\in W\) in class \(D\), change \(s_{AB}\) on pairs avoiding \(D\) by adding
+\(u r_h c_h s_{AD}s_{DB}\), preserve \(s_{DB}\), and for \(a\in D\) change
+\[
+ r_a\gets r_a+u Y_{ah} r_h,\qquad
+ c_a\gets c_a+u Y_{ha} c_h .
+\]
+The formulas use the old values on their right. They follow by direct multiplication and
+remain nonzero generically. For \(h\notin W\), choose any attached \(t\). Its two
+proportionalities on \(W-\{t\}\) persist through all earlier updates. Thus for this update
+alone treat \(h\) as an extra member of the singleton class of \(t\), choosing \(r_h,c_h\) by
+those proportions, and apply the same formulas. This does not require any condition on the
+entries between two omitted vertices. Since the three labels of \(T\) lie in distinct classes,
+their triangle remains balanced. We have proved
+\[
+                 L_T=0 \quad\text{on every nonstable triangle}.
+\]
+
+\subsection{Propagation from stable triangles}\label{sec:propagation}
+Return to the original scaling and $\lambda$ values. We shall maintain a zero diagonal of $H$,
+symmetry of $\lambda$, and $L_T=0$ on nonstable triangles. Stability does not change after an
+intermediate independent increment, since a full set of further generic increments still
+represents the generic diagonal.
+
+\smallskip\noindent\emph{Effect on edge labels.}\enspace
+Make an independent update at \(h\) in the original query. The constant value remains zero
+since \(H_{hh}=0\), and
+\[
+ H'=H+u(Y_{:h}H_{h:}+H_{:h}Y_{h:}).
+\]
+Its diagonal is zero by symmetry of \(\lambda\). On incident edges \(\lambda\) is unchanged.
+On the others,
+\[
+ R^h_{ij}=\frac{Y_{ih}Y_{hj}}{Y_{ij}},\qquad
+ \lambda'_{ij}=\lambda_{ij}+
+       \frac{uR^h_{ij}}{1+uR^h_{ij}}L_{ijh}.
+\]
+Symmetry persists since a stable triangle has \(R^h_{ij}=R^h_{ji}\), and a nonstable one has
+zero \(L\).
+
+\smallskip\noindent\emph{Effect on triangle sums.}\enspace
+For any nonstable triangle \(ijk\), an update at one of its vertices leaves its \(L\) zero.
+For an outside \(h\), at most two of \(ijh,ikh,jkh\) are stable, because three balanced faces
+at the generic diagonal would force the fourth by multiplication of edge ratios. Their three
+\(L\)'s sum to \(L_{ijk}=0\), and nonstable terms are zero. If there are two stable faces, say
+\(ijh,ikh\), then
+\[
+                   R^h_{ij}=R^h_{ik}.
+\]
+To see this, work first at the generic diagonal and normalize \(h\) as pivot. The two stable
+faces have \(Y_{ij}=Y_{ji}=x\) and \(Y_{ik}=Y_{ki}=y\). The remaining face \(jkh\) is
+unbalanced there, so \(Y_{jk}\ne Y_{kj}\). Preservation of balance of \(ijh\) under a further
+update at \(k\) gives \((Y_{jk}+Y_{kj})(x+y)=0\) by the linear coefficient in the update
+parameter. Thus \(x=y\), proving the ratio equality. It survives undoing the normalization and
+specializing the increments back to any intermediate stage, since the denominators are
+nonzero. Accordingly the two corrections to \(L_{ijk}\) cancel, and the induction is complete.
+
+\smallskip\noindent\emph{The component calculation.}\enspace
+These calculations apply componentwise, with the component query defined by the restricted
+\(Y,H\) and the constant chosen to vanish initially. In fact one does not need the restricted
+\(Y\) invertible for this calculation. Use \(Y(X)=Y(I+XY)^{-1}\),
+\(H(X)=(I+YX)^{-1}H(I+XY)^{-1}\) and the rational function \(\operatorname{tr}(H
+X(I+YX)^{-1})\) initially zero. Its change at any step is \(uH(X)_{hh}\) by Woodbury. After
+updating all coordinates independently this function is still zero. The initial directional
+determinant identity proves the vanishing of all principal directional derivatives, first on
+each component and then on the entire matrix. This proves sufficiency of depth four.
+
+\subsection{A lower bound for every deletion order}\label{sec:lower}
+Take four labels \(0,1,2,3\) with off-diagonal entries
+\[
+ Y_{0i}=Y_{i0}=1,\quad Y_{12}=x,\quad Y_{21}=y,\quad
+ Y_{13}=Y_{31}=u,\quad Y_{23}=Y_{32}=v .
+\]
+Here is a concrete choice. Work over $\FF_{16}=\FF_2[\theta]/(\theta^4+\theta+1)$,
+using the bits of an integer as coefficients in ascending powers of $\theta$.
+The modulus has no linear factor and is coprime to $X^2+X+1$, so it is
+irreducible. Take
+\[
+ Y=\begin{pmatrix}
+ 11&1&1&1\\1&10&4&15\\1&11&15&3\\1&15&3&2
+ \end{pmatrix},\qquad
+ D=\begin{pmatrix}
+ 6&13&7&4\\5&1&10&10\\5&12&4&9\\14&11&10&9
+ \end{pmatrix}.
+\]
+Multiplication gives $DY=I$. Every entry of both matrices is nonzero,
+so Jacobi also settles the minors of order three. To check order two,
+the six rows below list the four entrywise ratios of the indicated rows
+of $Y$. Each list has distinct entries.
+\[
+\begin{array}{c|rrrr@{\qquad}c|rrrr}
+ 01 & 11 & 12 & 13 & 8 &02 & 11 & 5 & 8 & 14\\
+ 03 & 11 & 8 & 14 & 9 &12 & 1 & 4 & 6 & 5\\
+ 13 & 1 & 15 & 13 & 14 &23 & 1 & 7 & 5 & 8
+\end{array}
+\]
+Thus every minor of $Y$ is nonzero and the origin is faithful through every
+order for $B(t)=D+\diag t$.
+
+Set $H_{ij}=Y_{ij}$ on the two undirected edges $13,23$ in both directions,
+and zero elsewhere. Take $C=DHD$ and $c=\operatorname{tr}(CY)$.
+The translated query is
+\[
+ f(t)=c\det B(t)+\sum_{i,j} C_{ij}
+       \det B(t)[\{i\}^c,\{j\}^c]\ \in\ \mathcal V_1(D).
+\]
+All principal directional determinants up to order three vanish.
+Indeed the two directions on each edge have the same label.
+Triangles through $0$ have zero label sum or equal products in the two
+directions, and the remaining triangle has two unit labels. Of the three
+undirected four-cycles, two contribute $(x+y)u$ and $(x+y)v$, and the third
+has zero label sum. Here $(x,y,u,v)=(4,11,15,3)$, so $(x+y)(u+v)\ne0$.
+The identity at the start of this appendix gives
+\[
+               f(t)=\det D\,(x+y)(u+v)\,t_0t_1t_2t_3
+                     =\mathtt{10}\,t_0t_1t_2t_3 ,
+\]
+where $\mathtt{10}$ denotes the field element in the bit encoding.
+This proves the lower bound already over this particular field.
+
+\smallskip\noindent\emph{Direct sums.}\enspace
+For $d\ge1$ take $d$ independent copies of this example on a block diagonal, with separate
+variables in each block and the same base point zero. A generically nonzero minor of the
+inverse must have equal row and column counts in every block, and hence factors into nonzero
+minors of the separate inverse blocks. Thus the point preserves every generically nonzero
+minor of every order.
+
+The product of the $d$ query numerators belongs to the requested linear span. Indeed each
+summand is a product of block determinants with at most one row and column deleted per block,
+hence itself a complementary minor of the whole matrix omitting at most $d$ rows and as many
+columns. Yet the product is a nonzero scalar times the full monomial in $4d$ variables. Its
+derivatives through order $4d-1$ all vanish at the origin.
+
+\smallskip\noindent\emph{Scope of the bound.}\enspace
+Let $L_{\mathrm{all}}(d)$ be the least $L$ guaranteeing detection by derivatives through order
+$L$ at every point preserving all generically nonzero inverse minors of all orders, over all
+finite fields of characteristic two. Together the main proof and this appendix give
+\[
+ L_{\mathrm{all}}(1)=4,\qquad 4d\le L_{\mathrm{all}}(d)<\infty .
+\]
+The dense example in Appendix~\ref{sec:dense} gives the same lower bound at $d=2$ even when
+\emph{every} minor is nonzero. The general upper bound in Section~\ref{sec:effective} has no
+comparable explicit estimate.

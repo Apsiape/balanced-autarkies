@@ -1,0 +1,59 @@
+\section{An effective bound and the proof of Theorem B}\label{sec:effective}
+\begin{proof}[Proof of Theorem~\ref{theorem:B}]
+Proposition~\ref{proposition:8.2} gives existence. To construct a single uniform procedure we
+must also specify how to find a sufficient $L$. The task can be done once for each $d$,
+independently of $D$, its dimension and the field size.
+
+\smallskip\noindent\emph{Finite search.}\enspace
+For $d=0$ take $L=0$ and preserve the determinant. Otherwise choose $b$ as in
+Section~\ref{sec:linear}. Try $N=b,b+1,\ldots$ in order. Ask whether an $N$-label array in an
+algebraically closed field of characteristic two satisfies the following conditions.
+\begin{enumerate}
+\item Require~\eqref{eq:1} for every disjoint $I,J\subseteq[N]$ and
+every $i\in[N]\setminus(I\cup J)$, allowing either set to be empty.
+Require~\eqref{eq:2} on every $b$-set for at
+least one distinguished position, with all $N$ diagonal equations.
+\item Require persistence of all prime-field polynomial equalities of degree at most $N$ in
+the $N^2$ entries under the simultaneous formal update on these labels.
+\end{enumerate}
+There are finitely many such polynomials. Clear the update denominator and compare
+coefficients. These conditions are Boolean combinations of polynomial tests with existential
+witnesses. Split into cases, encode each nonvanishing $g\ne0$ by $yg=1$ with a fresh
+variable, and test the unit ideal by Gröbner bases, using the Nullstellensatz
+\cite[Chapter 2 and Chapter 4, \S1]{cox}. Equivalently, one can search for certificates of impossibility.
+For every case with equations $f_j=0$ the certificate is an identity
+$\sum_j h_j f_j=1$ over $\FF_2$. Enumerate size and degree bounds together,
+so a feasible size never blocks the search. For each bound the coefficients
+of the $h_j$ satisfy a finite linear system. If every $N$ succeeded, the Ramsey and
+compactness argument of Proposition~\ref{proposition:6.1} would again yield the impossible
+array. Take the first impossible $N$ as $L$. An evasion with $h>L$ would supply exactly such
+an array on any $N$ of its labels by Section~\ref{sec:center}. Restriction works
+because~\eqref{eq:2} has support on the given $b$-set and increments on retained labels use
+only their subarray. The search terminates with cost depending only on $d$. The resulting
+hitting set has at most $\sum_{a=0}^{\min(n,L)}\binom na$ points, as explained in
+Section~\ref{sec:overview}. Its exponent is computable but has no useful numerical estimate
+here.
+
+\smallskip\noindent\emph{Why the finite lists suffice.}\enspace
+The three rank requirements are worth comparing directly.
+\[
+\begin{array}{ll}
+\text{failure at order }L & I,J\subseteq H,\quad \min(|I|,|J|)\le L,\\
+\text{finite search at }N & I,J\subseteq[N],\\
+\text{infinite array} & I,J\subseteq\mathbb Q\text{ finite}.
+\end{array}
+\]
+In each line the sets are disjoint and $i$ lies outside their union in
+the same index set. Taking $L=N$ covers the middle line on restriction
+to any $N$ of the failed test's labels. The search imposes no homogeneity
+condition on the finite array. For any fixed finite fragment
+of Proposition~\ref{proposition:6.1}, choose $N$ above all polynomial degrees in the fragment
+and large enough for its finite Ramsey requirements. Unused increments can be set to zero. The
+surviving identities on a homogeneous restriction are still among those tested on the original
+array. This is why allowing the degree bound to grow with $N$ suffices.
+
+Finally construct $p$ by Lemma~\ref{lemma:5.1} and list its translates at the prescribed
+distance. If a nonzero query vanished on all of them, Section~\ref{sec:center} would supply
+the forbidden finite array. This proves Theorem~\ref{theorem:B} and completes the proof of
+Theorem~\ref{theorem:A}.
+\end{proof}

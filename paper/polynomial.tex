@@ -1,0 +1,183 @@
+\section{Encoding a satisfying assignment by a polynomial}\label{sec:cube}
+Fix a block with $r+1$ variables and $r+s$ internal rows, where $s\le k+1$. Fix one root bit
+to zero. Complementation preserves every row, so this loses no feasible instance. There are
+$r$ remaining bits. For each unordered pair of variables in row $i$ introduce a distinct
+weight $w_{i,uv}$ and put
+\[
+ h_i(x)=\sum_{\{u,v\}\subseteq V(i)}w_{i,uv}(\ell_{iu}+\ell_{iv}),
+ \qquad
+ P(w)=\sum_{x\in\FF_2^r}\prod_{i=1}^{r+s} h_i(x).
+\]
+All operations here are in characteristic two. Equal literals contribute zero and unequal
+literals contribute their pair weight. A singleton block without rows gives $P=1$.
+
+\begin{lemma}\label{lemma:3.1}
+The block has a model if and only if $P$ is a nonzero formal polynomial.
+\end{lemma}
+
+\begin{proof}
+With no model every summand has a zero factor. For the converse choose a model. The $r$
+primary rows are strict because every nonempty subforest of their original tree has more
+vertices than edges. Lemma~\ref{lemma:2.1} gives a new tree on the same rows using only pairs
+that disagree in the chosen model. Choose one such pair in every surplus row as well.
+
+Give the chosen pairs weight one and all others zero. An assignment contributes one precisely
+when it obeys all chosen disagreements. The rooted tree alone fixes every bit, so our model is
+the sole contribution. This specialization gives $P=1$, even if the original block has an even
+number of models.
+\end{proof}
+
+\smallskip\noindent\emph{An example of cancellation.}\enspace
+Take the two positive rows on $\{a,b,c\}$ and $\{b,c\}$, with $a=0$. The second forces
+$b+c=1$. Both choices of $(b,c)$ satisfy the first row, and counting them modulo two would
+give zero. Write $u,v,w$ for the three weights on $ab,ac,bc$ in the first row and $q$ for the
+second row's only weight. Then
+\[
+            P=q\big((v+w)+(u+w)\big)=q(u+v).
+\]
+The two occurrences of $w$ cancel in characteristic two. The coefficient of $qu$ survives because the edges $ab,bc$
+form a tree.
+
+\smallskip\noindent\emph{Random evaluation.}\enspace
+For a feasible block, the nonzero polynomial has total degree $r+s$. Independent uniform
+weights from a field of size $Q$ miss it with probability at most $(r+s)/Q$ \cite{schwartz}.
+The blocks use disjoint row sets, so the union bound is $|F|/Q$. Our goal is to replace this
+random choice by a deterministic list.
+
+\subsection{Evaluating the polynomial}\label{sec:grouping}
+We first give a way to evaluate $P$ at \emph{any} weights. The same counting
+argument will explain the deletion bound for the deterministic test.
+
+Write the $r+s$ factors as $\alpha_{i0}+\sum_{v=1}^r\alpha_{iv}x_v$.
+A monomial sums to one on $\FF_2^r$ precisely when it uses every bit.
+If a bit is absent, summing over its two values gives zero. Otherwise
+only the all-ones vector contributes. Let $C$ be the factors supplying
+constants. Partition the other factors into $r$ nonempty groups $\pi$,
+with factors in one group supplying copies of the same bit. Then
+\[
+ P=\sum_{C,\pi}\left(\prod_{i\in C}\alpha_{i0}\right)
+       \det\left[\prod_{i\in G}\alpha_{iv}\right]_{v\in[r],\,G\in\pi}.
+ \tag{A}\label{eq:A}
+\]
+Indeed the determinant sums over bijections from groups to bits, since
+signs disappear in characteristic two. Each surviving term has a unique
+set $C$ and an unordered partition $\pi$.
+
+The cost depends on the number of factors outside singleton groups. Since
+\[
+ |C|+\sum_{G\in\pi}(|G|-1)=s,\qquad
+ |G|\le2(|G|-1)\quad\text{when } |G|\ge2,
+\]
+at most $2s$ factors supply constants or lie in nonsingleton groups.
+Enumerate these factors and their grouping. All remaining groups are forced
+singletons. Thus for input length $N$ we use $N^{O(s+1)}$ field operations,
+including determinant evaluations. For $s=1$ there are just two possibilities.
+One factor supplies a constant, or two factors supply the same bit.
+
+\subsection{A polynomial change of weights}\label{sec:absorb}
+For each surplus row choose one pair and give it weight one, setting the
+other weights of that row to zero. Denote the tuple of choices by $c$ and
+the resulting disagreement factors by $g_1,\ldots,g_s$. These choices
+extract the coefficients of $P$ in the surplus weights. A row with no pair
+rules out a model at once.
+
+Keep the original tree from Section~\ref{sec:blocks}. For primary row $i$
+write $\tau_i(x)$ for the disagreement of its tree pair. Index its other
+pairs by a set $N_i$ and write $\lambda_a(x)$ for the disagreement of pair
+$a\in N_i$. The $N_i$ are disjoint and their union is indexed by $[m]$.
+Introduce one variable $t_a$ for each such pair and write
+$t^U=\prod_{a\in U}t_a$. Give the tree pair weight $t^{N_i}$ and pair
+$a$ weight $t^{N_i\setminus\{a\}}$. The primary factor becomes
+\[
+ H_i(x,t)=t^{N_i}\tau_i(x)+
+            \sum_{a\in N_i} t^{N_i\setminus\{a\}}\lambda_a(x).
+\]
+Write $G_c(t)$ for the resulting $P$. Every primary monomial records its
+pair choices by the variables it omits. In row $i$, no omission means
+the tree pair, and omission of $t_a$ means pair $a$. Distinct choices
+therefore stay distinct. By Lemma~\ref{lemma:3.1},
+\[
+   \text{the block has a model}\quad\Longleftrightarrow\quad
+                G_c\ne0\ \text{for some }c .
+\]
+For example, in $q(u+v)$ above, use $ab$ and the second row's $bc$ as tree
+pairs. Write $t_v,t_w$ for the remaining indices. The substitution gives
+$t_w(t_v+1)$, which still detects the model when $t_v=0$ and $t_w=1$.
+
+\smallskip\noindent\emph{One extra bit per non-tree pair.}\enspace
+The following identity explains the choice of weights. Integers inside
+the sum are read modulo two.
+\[
+ H_i(x,t)=
+ \sum_{z\in\FF_2^{N_i}}\!
+ \left(\tau_i(x)+|N_i|+\sum_{a\in N_i}z_a\right)
+ \prod_{a\in N_i}(t_a z_a+\lambda_a(x)).
+ \tag{B}\label{eq:lift}
+\]
+To verify it, the product alone sums to $t^{N_i}$. Multiplication by $z_a$
+changes that sum to $(t_a+\lambda_a)t^{N_i\setminus\{a\}}$.
+The $|N_i|$ copies of $t^{N_i}$ cancel the corresponding constant term.
+The formula also covers $N_i=\varnothing$.
+
+\smallskip\noindent\emph{The tree determines the original bits.}\enspace
+The map $x\mapsto y=(\tau_1(x),\ldots,\tau_r(x))$ is an affine bijection
+of binary cubes. Indeed one reconstructs $x$ from prescribed disagreements
+by walking outwards from the root. Insert~\eqref{eq:lift} in every primary
+row and sum over $x$ first. For fixed $z\in\FF_2^m$, the $r$ parity factors
+are simultaneously one at exactly the point $x(z)$ specified by
+\[
+        y_i=1+|N_i|+\sum_{b\in N_i}z_b .
+\]
+Every other $x$ contributes zero. We have obtained
+\[
+ G_c(t)=\sum_{z\in\FF_2^m}
+     \prod_{a=1}^m\big(t_a z_a+\lambda_a(x(z))\big)
+     \prod_{j=1}^s g_j(x(z)).
+\]
+The last $s$ factors are affine in $z$ with binary coefficients. In the
+first $m$ factors, put $D_{ba}=[z_b]\lambda_a(x(z))$. Thus their matrix
+of linear coefficients, with one column per factor, is exactly
+$B(t)=D+\diag t$. The binary matrix $D$ is independent of $c$ and is
+computable by tree propagation.
+
+\subsection{Why two deletions per extra row suffice}\label{sec:reciprocal}
+We claim that
+\[
+                    G_c\in\mathcal V_{2s}(D).
+                    \tag{C}\label{eq:C}
+\]
+Apply~\eqref{eq:A} to the new cube of $m$ bits. Among its first $m$ factors
+let $E$ be those supplying constants or belonging to nonsingleton groups.
+Write $q=|E|\le2s$. The singleton factors outside $E$ give $m-q$ unchanged
+columns of $B(t)$. Expand the determinant along its other $q$ columns,
+writing $J$ for the $q$ rows used.
+
+All constants are binary. A variable $t_a$ in an expanded column can only
+come from factor $a\in E$ in row $a\in J$. It occurs at most once.
+Consequently each term is a binary scalar times
+\[
+       t^U\det B(t)[J^c,E^c],\qquad U\subseteq J\cap E .
+\]
+Here and below complements refer to the entire index set of the matrix.
+
+To remove a multiplier $t_a$, restore row and column $a$ and expand the
+larger determinant along the restored row. Its diagonal term is
+$(D_{aa}+t_a)\det B(t)[J^c,E^c]$. All other terms have constant coefficients
+and minors of the original size. Solving for the term with $t_a$ therefore
+costs no extra deletion. Every other index of $U$ is still absent on both
+sides, so the argument repeats. This proves~\eqref{eq:C}.
+
+\smallskip\noindent\emph{The deterministic list.}\enspace
+Choose any center $p$ faithful through order $L(2s)$ for $D$.
+For each $c$ and each $T\subseteq[m]$ with $|T|\le L(2s)$, substitute
+$t=p+\one_T$ in the weights and evaluate $P$ by~\eqref{eq:A}.
+Theorem~\ref{theorem:B} and~\eqref{eq:C} show that a model exists exactly
+when some evaluation is nonzero. No division occurs, even if a coordinate
+vanishes or the shifted matrix is singular. For $m=0$ there is just the
+empty shift. The number of indexed evaluations is
+\[
+  \left(\prod_{i\ \mathrm{surplus}}\binom{|V(i)|}{2}\right)
+     \sum_{a=0}^{\min(m,L(2s))}\binom ma .
+\]
+Both $s$ and $L(2s)$ are bounded in terms of $k$ alone. The matrix and
+its evaluation list are of polynomial size for each fixed $k$.

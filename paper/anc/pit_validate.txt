@@ -1,0 +1,1 @@
+All 384 nonsingular evaluations agree, 337 nonzero, 54521 terms.

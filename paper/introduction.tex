@@ -1,0 +1,137 @@
+\section{Introduction}\label{sec:intro}
+A clause is settled for not-all-equal satisfiability as soon as it contains
+one true and one false literal. A \emph{balanced autarky} is a partial
+assignment that settles every clause it touches. For example, in
+\[
+        (a\lor b\lor c),\qquad
+        (\neg a\lor\neg b\lor d),\qquad (c\lor e),
+\]
+setting $a=0$ and $b=1$ settles the first two clauses, whatever values $c,d$
+eventually take. We can delete these clauses and work on the third in isolation.
+
+How many variables can we assign this way? The \emph{support} is the set of
+occurring variables assigned a value. A clause family $J$ on variables $V(J)$
+has \emph{deficiency} $\delta(J)=|J|-|V(J)|$. Our parameter is the
+\emph{maximum deficiency} $\ddf(F)=\max_{J\subseteq F}\delta(J)$.
+
+\begin{mainthm}\label{theorem:A}
+For every fixed $k\ge0$, on inputs with $\ddf(F)\le k$, a deterministic polynomial-time
+algorithm finds a balanced autarky of maximum support. It also decides whether every clause
+can contain both values simultaneously and returns a full assignment when one exists.
+\end{mainthm}
+
+The output covers every variable that any balanced autarky can assign.
+The untouched clauses admit no nontrivial balanced autarky. This resolves Conjecture 14.12.5 of Kleine Büning and Kullmann in the second edition of the Handbook of Satisfiability (2021), and establishes the polynomial-time recognition statements of Conjectures 14.12.1 and 14.12.2.
+
+Jiang, Gao and Cai \cite[Corollaries 9--10 and the following paragraph]{jiang}
+give a singular witness for a square sign pattern that fails sign-nonsingularity
+and obtain the case $\ddf(F)=0$. The new case is every fixed $k>0$. In matrix
+terms, given an $n\times(n+k)$ sign pattern, we either determine that its
+signs force full row rank or exhibit a rank-deficient integer realization
+with entries of magnitude at most $n$ (Corollary~\ref{corollary:4.2}).
+A single realization must make \emph{all} maximal minors vanish together.
+
+\subsection{A hitting set for complementary minors}\label{sec:overview}
+Counting modulo two loses even a pair of solutions. We give each pair
+of literals in each clause its own weight. If the selected pairs contain
+a tree, their disagreements determine every bit once the root is fixed.
+One monomial therefore survives. The resulting polynomial admits a direct
+randomized test (Theorem~\ref{thm:random}).
+
+The deterministic test allows two row and column deletions for each
+clause beyond a tree. This leads to a question about matrices.
+
+Write $B(t)=D+\diag(t_1,\ldots,t_n)$ for a fixed matrix $D$ over a finite field of
+characteristic two. Delete at most $d$ rows and equally many columns, possibly in different
+positions. Take the determinants of all the resulting square matrices, including $B(t)$
+itself. Let $\mathcal V_d(D)$ be their linear span over the field.
+
+\begin{mainthm}\label{theorem:B}
+There is a computable function $d\mapsto L(d)$ with the following
+property. Put $L=L(d)$. For every $D$, choose $p$ in a finite extension so that $B(p)$ is
+invertible and every minor of $B(t)^{-1}$ of order at most $L$ that is nonzero
+as a rational function stays nonzero at $p$. We call such a point \emph{faithful
+through order $L$}. For every such $p$, the set
+\[
+  \mathcal H_D(p)=\{p+\one_T:T\subseteq[n],\ |T|\le L\}
+\]
+detects every nonzero $f\in\mathcal V_d(D)$, meaning that some evaluation there
+is nonzero. Here $\one_T$ is the indicator vector of $T$. For fixed $d$ we can
+construct a faithful center and its list deterministically in polynomial time
+from $D$, without knowing $f$.
+
+\end{mainthm}
+
+\newpage
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \i/\nm in {0/{p},1/{p+e_2},2/{p+e_4},3/{p+e_2+e_4}}{
+ \begin{scope}[shift={({3.72*\i},0)}]
+ \foreach \j in {1,2,3,4}{
+  \pgfmathsetmacro{\xx}{.54*(\j-1)}
+  \pgfmathtruncatemacro{\changed}{(\j==2 && mod(\i,2)==1) || (\j==4 && \i>=2)}
+  \ifnum\changed=1
+   \draw[fill=blueink!10,draw=blueink] (\xx,0) rectangle ++(.54,.54);
+   \node[font=\footnotesize,text=blueink] at (\xx+.27,.27) {$p'_{\j}$};
+  \else
+   \draw[fill=white,draw=black!55] (\xx,0) rectangle ++(.54,.54);
+   \node[font=\small] at (\xx+.27,.27) {$p_{\j}$};
+  \fi
+ }
+
+\node[lab] at (1.08,-.40) {$\nm$};
+ \end{scope}}
+\end{tikzpicture}
+\caption{Write $p'_i=p_i+1$. Adding the values at these four points gives the coefficient of $x_2x_4$ in $f(p+x)$. Theorem~\ref{theorem:B} bounds how many coordinates must be varied together to detect a nonzero polynomial.}\label{fig:1}
+\end{figure}
+
+Figure~\ref{fig:1} illustrates the evaluations in Theorem~\ref{theorem:B}. In our reduction, a
+block with $s$ constraints beyond a tree needs only $d=2s$ deletions. We arrange $s\le k+1$.
+The list has size $\sum_{j=0}^{\min(n,L)}\binom nj$, polynomial for fixed $k$. Our proof computes a sufficient
+exponent by finite search, with no practical bound on its size. The exponent depends on
+$k$, so the argument does not give a fixed-parameter running time.
+
+\subsection{Related work and outline of the proof}\label{sec:roadmap}
+Kleine Büning and Kullmann \cite[Chapter 14, pp.~622--624]{handbook} relate autarkies to
+matrix sign patterns. Kullmann \cite{kull} used sign-nonsingularity to decide
+the zero-deficiency case. The square algorithms draw on work of Robertson,
+Seymour and Thomas \cite{rst} and McCuaig \cite{mc} on even directed cycles and
+Pfaffian orientations. Jiang, Gao and Cai \cite[Corollary 9]{jiang} give the constructive
+square result asked for in Conjecture 14.12.4. When the excess is unrestricted,
+the problem of witnessing failure of the L-matrix property is NP-complete
+\cite{klm}, with the matrix transposed under the full-column-rank convention.
+
+Szeider's fixed-parameter algorithm \cite{szeider} and Kullmann's work on lean
+kernels \cite{kulllean} concern ordinary deficiency. A signed NAE row corresponds
+to two ordinary clauses. Even $n$ rows on $n$ variables can thus yield $2n$
+clauses on those variables. This difference in parameters matters already at
+reduced deficiency zero. Section~\ref{sec:reverse} gives reductions in both
+directions between the balanced recognition and search statements.
+
+\smallskip\noindent\emph{How the two proofs fit together.}\enspace
+\begin{enumerate}
+\item \emph{From clauses to determinants, Sections~\ref{sec:forests}--\ref{sec:cube}.}
+Contract overlapping groups of clauses until a forest can join the groups. Within each group,
+all but a bounded number of rows supply a tree. A change of Boolean variables turns the weighted sum into a
+determinant expansion. Only a bounded number of factors can supply the same bit.
+\item \emph{From decisions to witnesses, Section~\ref{sec:autarkies}.} Recover bits from a
+nonzero evaluation. An unsatisfiable subfamily that is minimal under deletion tells us which
+variables no balanced autarky can assign. Repeating this step gives maximum support.
+\item \emph{From a failed test to an array, Sections~\ref{sec:center}--\ref{sec:infinite}.}
+First preserve the individual minors by matroid intersection. If a linear combination still
+vanishes on the list, a smallest surviving monomial yields a matrix with two competing
+properties. Adding a diagonal position increases rank, yet every small set carries a system of
+linear constraints.
+\item \emph{Excluding large failures, Sections~\ref{sec:pair}--\ref{sec:effective}.}
+Arbitrarily large failures would give an infinite array with the same two properties. Its
+entries must come from rational functions of two arguments. Differentiation along walks rules
+out the poles that would let these functions have unbounded rank. A finite search then
+computes a sufficient $L$.
+\end{enumerate}
+For a guarantee at every point preserving all minors, Appendix~\ref{sec:depth}
+proves the sharp order four for $d=1$ and the lower bound $4d$ in general.
+Appendix~\ref{sec:dense} gives a dense example. Appendices~\ref{sec:checks}
+and~\ref{sec:formal} describe the finite checks and the Lean proofs.
+The formal reduction assumes the detection bound of Theorem~\ref{theorem:B}.
+Its proof continues on paper after Proposition~\ref{proposition:6.1}.

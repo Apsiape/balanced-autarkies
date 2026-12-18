@@ -1,0 +1,55 @@
+\section{Computational checks and notes}\label{sec:checks}
+The \href{https://zenodo.org/records/25136261}{public repository on Zenodo}
+provides the programs, transcripts and Lean sources at
+\href{https://doi.org/10.5281/zenodo.25136261}{doi:10.5281/zenodo.25136261}.
+\par\smallskip\noindent From the directory containing \texttt{main.tex}, run \texttt{sh anc/check.sh}
+with a POSIX shell, \texttt{diff} and Python 3.10 or later. Use the standard
+library with assertions enabled. The script compares each output with its
+transcript and prints \texttt{passed} after each matching program name.
+The individual commands and their expected results follow.
+
+\medskip\noindent\texttt{python3 anc/matroid\_section\_check.py}\par\nobreak
+\noindent The check of Section~\ref{sec:cube} uses graphic and arbitrary binary forms.
+It compares $7{,}488$ Boolean coefficients, $46{,}674$ complementary minors and
+$20{,}846$ shear and scaling entries. Of $756$ evaluations with nonzero
+coordinates, $517$ are invertible and $239$ are singular.
+
+\medskip\noindent\texttt{python3 anc/order\_one.py}\par\nobreak
+\noindent The order-one construction in Appendix~\ref{sec:depth} computes the shift by
+independent transversals. On $89$ pencils the program makes $5{,}902$
+determinant comparisons and uses $1{,}545$ list points. In every case the
+evaluation rank equals the full coefficient rank.
+
+\medskip\noindent\texttt{python3 anc/depth8.py}\par\nobreak
+\noindent For Appendix~\ref{sec:dense}, the program checks the field cycle and finds
+all $12{,}870$ square minors nonzero, including the empty minor. The rank is
+$255$ before and after adjoining the top monomial. Omitting the degree-eight
+column gives rank $254$.
+
+\medskip\noindent\texttt{python3 anc/pit\_validate.py}\par\nobreak
+\noindent Over the field of order $256$, the inverse-minor formula agrees with direct
+evaluation at all $384$ nonsingular samples. Of these, $337$ give a nonzero
+value. The expansion uses $54{,}521$ terms in total.
+
+\medskip\noindent\texttt{python3 anc/reductions.py}\par\nobreak
+\noindent This program tests the two reverse reductions of
+Theorem~\ref{thm:equiv}, using exhaustive recognition oracles. On three
+variables there are $3+6+4=13$ nonempty signed rows up to complementation.
+For all $2^{13}=8{,}192$ subfamilies the two decisions agree with the full
+truth table. The deletion test agrees with the union of supports over all $27$ partial assignments. It merges coincident rows up to complementation after erasure and uses a truth table for the final model. The test does not implement the matching-preserving shortening step of Theorem~\ref{thm:equiv}.
+Of the $8{,}192$ families, $215$ admit a full model.
+
+\medskip\noindent\texttt{python3 anc/field\_check.py}\par\nobreak
+\noindent In Section~\ref{sec:lower} the two matrices over $\FF_{16}$ each have
+$70$ nonzero square minors. The query gives fifteen zeros followed by
+$\mathtt{10}$ on the binary cube. Among $288{,}120$ candidates in the restricted
+family over $\FF_8$, $1{,}224$ survive order two and none survive order three.
+
+\medskip\noindent\texttt{python3 anc/cube\_lift.py}\par\nobreak
+\noindent For $10{,}449$ affine systems with zero or one surplus row, the lifted
+sums in Section~\ref{sec:absorb} agree and the polynomials lie in the required
+minor span. Of $78{,}489$ evaluations, $68{,}040$ have a zero coordinate.
+
+\medskip\noindent\emph{Origin of the construction.}\enspace
+The weighted-pair construction grew out of our earlier unpublished work.
+Section~\ref{sec:cube} gives the complete argument.

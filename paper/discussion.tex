@@ -1,0 +1,25 @@
+\section{Discussion}\label{sec:discussion}
+How large must $L(d)$ be? Appendix~\ref{sec:depth} gives a sharp bound for
+$d=1$ and a lower bound for every $d$. The finite search gives no practical
+upper estimate. Even with an explicit bound, enumerating the sets of at most
+$L(d)$ coordinates leaves the exponent dependent on $d$.
+
+Can one recognize minimal unsatisfiability in time $g(k)N^c$ for input length
+$N$, with $c$ independent of the whole-family deficiency $k$?
+Theorem~\ref{thm:equiv} gives polynomial time for each fixed $k$.
+The fixed-parameter question \cite[Conjecture 14.12.3]{handbook} remains open.
+
+\section*{How this work was done}\label{method}
+\addcontentsline{toc}{section}{How this work was done}
+The proof encodes choices of disagreeing pairs by monomials. A tree
+isolates a nonzero coefficient, and a polynomial substitution reduces
+deterministic detection to a question about complementary minors.
+Matroid intersection constructs a faithful point. Compactness and a
+finite search give the bound on the number of coordinates to vary.
+
+Finite checks compare polynomial identities and recognition reductions
+with direct enumeration. The calculation in Appendix~\ref{sec:dense}
+verifies its eight-variable example. The proof of Theorem~\ref{theorem:B}
+in Sections~\ref{sec:center}--\ref{sec:effective} is independent of these
+computations. The Lean formalization separates the reduction from the
+bound it assumes, as detailed in Appendix~\ref{sec:formal}.

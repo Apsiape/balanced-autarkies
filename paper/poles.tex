@@ -1,0 +1,405 @@
+\section{Poles and the order of the labels}\label{sec:orders}
+A divisor here is an irreducible subvariety of codimension one. A pole on $X\times X$ is
+\emph{moving} if its divisor projects densely onto both factors. Separated sums have none.
+Conversely, if there are none, choose a smooth nonempty affine open $U\subset X$ avoiding the
+closures of all nondense projections of polar divisors. On $U\times U$ the function is regular
+because a normal affine domain is the intersection of its height-one localizations
+\cite[Lemma 10.157.6(2)]{stacks}. Its coordinate ring is $k[U]\otimes_k k[U]$, giving a separated sum.
+
+For example, in characteristic two $1/(x+y)$ has a moving pole along $x=y$ on the affine
+plane. A term $g(x)h(y)$ can have only vertical or horizontal poles.
+
+There are two cases. If reversing the label order changes the formula, one
+differentiation will exclude moving poles. If the same formula works in both
+orders, a succession of derivatives will trace a path of poles. The path
+either closes, giving an immediate contradiction, or forces a certain
+rational function to vanish identically.
+
+We always differentiate the original pivot identities under the updates of
+Proposition~\ref{proposition:6.1} \emph{before} substituting the rational kernels. The
+formulas on $X$ need only describe the initial entries.
+
+\smallskip\noindent\emph{Comparing the two orders.}\enspace
+Suppose \(D(x,y)=F_+(x,y)+F_-(x,y)\) is nonzero. Write \(H=ZK_i Z\) for one fixed anchor group
+with distinguished \(i\), and take two additional labels \(x,y\) to its right within the same
+gap of all fixed witnesses. Differentiate \(H_{xx}=0\) with respect to an update at \(y\). The
+two outer factors give
+\[
+      Z_{xy}H_{yx}+H_{xy}Z_{yx}.
+\]
+The term from \(\partial_y K_i\) uses no entries between \(x\) and \(y\). It has the same
+expression in either order, as both labels stay to the right of \(i\). Subtract the two
+identities for \(x<y\) and \(y<x\), on independent generic tuples. This yields
+\[
+            D(x,y)H(y,x)=D(y,x)H(x,y).                            \tag{5}\label{eq:5}
+\]
+
+If \(F_-(x,i)\) has a moving pole, then \(F_+(i,x)\) is regular there. Indeed otherwise the
+product \(uv\) in~\eqref{eq:3} would have strictly larger pole order than all other terms
+since \(p,q,r\) are finite sums of separated products, regular at the generic point of a
+moving divisor. In~\eqref{eq:5}, \(H(y,x)\) is therefore regular there. The functions
+\(D(x,y),D(y,x)\) are regular and nonzero at the same generic point, since \(y\) is
+independent and the divisor dominates the \(x\) factor. But \(H(x,y)\) has a pole, with
+coefficient
+\[
+        F_+(i,y)+p(i,y).
+\]
+This coefficient is nonzero by the diagonal obstruction in Section~\ref{sec:pair}. This
+contradicts~\eqref{eq:5}. A pole of \(F_+(i,x)\) gives the same contradiction on the other
+side, using the coefficient \(F_-(y,i)+q(i,y)\). Consequently neither function has moving
+poles. Both are finite sums of separated products, as shown above.
+
+By Lemma~\ref{lemma:7.1} both diagonal values differ from \(Z_{ii}\). Yet~\eqref{eq:3} is
+regular on the generic diagonal. Substituting \(j=i\) and using \(r(i,i)=Z_{ii}^2\) gives
+\[
+       (F_+(i,i)+Z_{ii})(F_-(i,i)+Z_{ii})=0,
+\]
+a contradiction. This also deals with constant vertex data.
+
+\subsection{Differentiation produces walks}\label{sec:walks}
+We are left with $F_+=F_-=f$. Thus $Z_{xy}=f(x,y)$ on distinct independent labels, and the
+diagonal is still given separately by $d(x)$. Fix the same anchors, $i$, $K=K_i$ and its
+support set $S$ as in Section~\ref{sec:pair}.
+Put \(H=ZKZ\). For any distinct generic outside labels \(x_1,\ldots,x_s\), take the mixed
+derivative of \(H_{x_1x_1}=0\) in the update variables of \(x_2,\ldots,x_s\). Expanding the
+result gives a zero sum of products of entries of \(Z\) with coefficients depending only on
+the initial fixed data. Each product corresponds to directed walks. One walk starts at \(x_1\)
+and ends in \(S\), one starts in \(S\) and ends at \(x_1\), and the remaining walks run
+between fixed labels in \(B\cup\{i\}\). Every occurrence of a derivative label
+\(x_2,\ldots,x_s\) is internal to precisely one walk and the label occurs only once in total.
+
+Indeed each differentiation of a matrix entry inserts its label in a walk, as in
+Section~\ref{sec:persistent}. The chain rule for the rational formula for \(K\) gives a sum
+over disjoint assignments of derivative labels to derivatives of the entries of the fixed
+submatrix. No division by factorials occurs. The term in which all derivatives enter the first
+outer factor of \(ZKZ\), in the unique order \(x_2,\ldots,x_s\), is
+\[
+  f(x_1,x_2)\cdots f(x_{s-1},x_s)H(x_s,x_1).
+\]
+
+Here we grouped the sum over the two endpoints in $S$, leaving the factor $H(x_s,x_1)$. We
+will isolate this sum by making particular edges poles of $f$, as illustrated in
+Figure~\ref{fig:4}.
+
+\par\medskip
+\noindent\begin{minipage}{\linewidth}
+\captionsetup{type=figure}
+\centering
+\begin{tikzpicture}
+\node[first] (x1) at (0,0) {$x_1$};
+\node[first] (x2) at (2.25,0) {$x_2$};
+\node[first] (x3) at (4.5,0) {$x_3$};
+\node[first] (x4) at (6.75,0) {$x_4$};
+\node[vertex] (a) at (9.35,0) {$a$};
+\node[vertex] (b) at (11.8,0) {$b$};
+\foreach \u/\v in {x1/x2,x2/x3,x3/x4} {\draw[aa] (\u)--(\v);}
+\draw[ar] (x4)--(a);
+\draw[umber,densely dashed,thick] (a)--node[lab,above]{$K_{ab}$}(b);
+\draw[ar] (b.south) -- ++(0,-.75) -| (x1.south);
+\node[lab,fill=white] at (5.9,-1.05) {$Z_{b x_1}$};
+\node[tag] at (3.4,.78) {Required pole edges};
+\node[lab] at (10.55,.78) {$a,b\in S$};
+\end{tikzpicture}
+\caption{The term for the order $x_2,x_3,x_4$ in the first outer factor. Requiring the three bold arrows leaves no derivative label for either $K$ or the return walk. Summing over $a,b$ leaves $H(x_4,x_1)$.}\label{fig:4}
+\end{minipage}\par\medskip
+
+\begin{lemma}[Evaluation after cancellation]\label{lem:regular}
+Consider a rational identity on a finite product of copies of $X$. Its terms
+are products of one-variable rational functions and factors $f(x_u,x_v)$
+on ordered pairs of distinct labels. Evaluate at a tuple over an extension
+of $k$ such that each point is generic in $X$ over $k$ and each pair is
+generic on $X^2$ or on a prime divisor dominating both factors.
+Let $P$ be the ordered pairs at which $f$ has a pole. Suppose each such
+factor occurs at most once in each term. Multiply by
+$\prod_{(u,v)\in P} f(x_u,x_v)^{-1}$ and cancel in each term.
+The resulting identity can be evaluated at the tuple. Every term missing
+any pair in $P$ vanishes.
+\end{lemma}
+\begin{proof}
+The one-variable functions are defined by individual genericity. At the
+generic point of $X^2$ all the pair functions are defined. At the generic
+point of a dominant divisor the local ring is a discrete valuation ring.
+Indeed this point lies in the product of the smooth open loci of $X$, by
+dominance, and has codimension one. Thus either $f$ is regular there or
+$f^{-1}$ is regular with value zero. Pull these regular representatives back
+along the pair projections. After cancellation every remaining factor is
+defined, and a missing pole factor leaves a reciprocal with value zero.
+Equality of the regular representatives follows from the original rational
+identity. The cancellation is made \emph{before} evaluation, so no
+transversality of the divisors is needed.
+\end{proof}
+
+In our application the coefficients from differentiating the pivot formula
+are rational functions of the distinguished point $i$ and fixed data in $k$.
+All occurrences of outside labels in the walks have one incoming and one
+outgoing edge, counting the two endpoints at $x_1$ together. In particular
+any prescribed edge incident to an outside label occurs at most once.
+
+\subsection{Paths and cycles of poles}\label{sec:polepath}
+We now isolate one term of the walk expansion.
+
+\begin{lemma}\label{lemma:8.1}
+At a tuple as in Lemma~\ref{lem:regular}, draw an arc $u\to v$ between
+distinct labels when $f(u,v)$ has a pole at their pair. An induced directed path with
+distinguished label $i$ independent of the path forces~\eqref{eq:6} below. An induced directed
+cycle containing $i$ is impossible.
+\end{lemma}
+
+\begin{proof}
+\emph{Paths.}\enspace
+A \emph{chordless pole path} \(x_1,\ldots,x_s\) has exactly its forward consecutive edges as
+pole pairs and no other pole pairs among ordered pairs of distinct labels. Keep \(i\) fixed
+independently of the path. Apply Lemma~\ref{lem:regular} to the derivative identity with the
+forward edges as the pole set. Each pole edge can occur at most once in each product because every outside label
+occurs just once as a source and once as a target. To contain all pole edges a product must
+start at \(x_1\) and follow the full path in the first walk, using every derivative label
+there. Hence exactly the displayed term survives and we get
+\[
+                   H(x_s,x_1)=0.                    \tag{6}\label{eq:6}
+\]
+
+Even in the rational formula for $K$, the product rule assigns each new label to one
+differentiated factor. A missing edge leaves an uncancelled reciprocal that vanishes.
+All remaining factors are regular after cancellation.
+
+\smallskip\noindent\emph{Cycles.}\enspace
+A \emph{chordless pole cycle} has vertices \(i=x_0,x_1,\ldots,x_{s}\), with exactly the
+consecutive edges in cyclic order as poles. For length at least three use the derivative
+identity on \(x_1,\ldots,x_s\). In addition to the internal pole path, the pole factors
+\(f(x_s,i)\) and \(f(i,x_1)\) occur at most once because of their outside endpoint.
+Coefficients involving only \(i\) and the auxiliary anchors are regular at a generic \(i\), so
+they do not introduce any other poles on this tuple. To contain all pole edges the first walk
+must use all derivative labels and terminate at \(i\), and the other outer walk must be the
+direct edge \(i\to x_1\). The surviving coefficient is \(K_{ii}=1\), a contradiction. For
+length two apply the undifferentiated identity \(H_{x_1x_1}=0\) and multiply by the two
+inverse pole factors for the same contradiction.
+
+In both arguments we start with rational identities in independent generic parameters. Two
+distinct labels may later have the same parameter if their pair is generic on a diagonal
+divisor. The calculation still uses the off-diagonal formula for those distinct labels.
+\end{proof}
+
+\subsection{Building a sequence along a divisor}\label{sec:shift}
+Fix an algebraically closed ground field $k$ containing the coefficients of
+the kernels, all fixed anchors and the pivot data. The distinguished vertex
+parameter $i$ is still a variable over $k$. We write $\acl(A)$ for the
+algebraic closure of $k(A)$ in one sufficiently large algebraically closed
+overfield, and compute degrees over $k$ unless otherwise indicated. Put
+$m=\dim X$. We may assume $m>0$ since constant kernels are separated.
+
+Suppose $E\subset X^2$ is a moving pole divisor of $f$. We first record
+exactly which vanishing would give a contradiction. Write $H_i$ for the
+matrix $ZK_iZ$ to display the dependence on the distinguished point.
+For outside labels $y,x$ the return entry is
+\[
+ H_i(y,x)=
+ f(y,i)\underbrace{\left(f(i,x)+\sum_{a\in S\setminus\{i\}}(K_i)_{ia}Z_{ax}
+                      \right)}_{C(i,x)}
+ +\sum_{b\in S\setminus\{i\}} Z_{yb}\sum_{a\in S}(K_i)_{ba}Z_{ax}.
+ \tag{7}\label{eq:return}
+\]
+Here $Z_{ix}=f(i,x)$ and all entries linking an outside point with a
+fixed anchor are one-variable functions. We used $(K_i)_{ii}=1$.
+
+\begin{lemma}[The return entry]\label{lem:return}
+For independent generic $i,x$, the function $H_i(y,x)$ is nonzero in the
+function field of $X$ over $\acl(i,x)$. It is defined at every $y$ for
+which $(y,i)$ is generic in $X^2$ over $k$.
+\end{lemma}
+\begin{proof}
+As a function of $(i,x)$, $C$ has a pole on $E$ because $f(i,x)$ does and
+all its other summands are separated. In particular $C$ is nonzero.
+On $X^3$ consider the pullback of $E$ in coordinates $(y,i)$, leaving
+$x$ free. Its projection to $(i,x)$ is dominant. Thus $C$ is a unit at
+its generic point. The first term of~\eqref{eq:return} has a pole there.
+Every term of the remaining sum is regular there by dominance onto $y$
+and onto $(i,x)$. This proves nonvanishing on the product and hence
+over the generic base $(i,x)$. Extending constants to $\acl(i,x)$ preserves
+this nonzero function, since $X$ is geometrically integral. For evaluation,
+the only two-variable factors needed are on $(y,i)$ and $(i,x)$.
+In particular there is no factor $f(y,x)$, even when the endpoints are
+algebraically dependent.
+\end{proof}
+
+\begin{lemma}[A shift along a divisor]\label{lem:shift}
+There are points $(x_j)_{j\in\mathbb Z}$ and a $k$-automorphism $\sigma$ of
+an overfield sending $x_j$ to $x_{j+1}$, such that consecutive pairs are
+generic on $E$. Each segment of $a\ge1$ labels has transcendence degree
+$m+(a-1)(m-1)$, and each two distinct labels have joint degree at least $2m-1$.
+\end{lemma}
+\begin{proof}
+Take $(x_0,x_1)$ generic on $E$. Each coordinate is generic in $X$ by
+dominance. Their joint degree is $2m-1$, so
+$\operatorname{trdeg}(x_1/x_0)=m-1$. Extend the isomorphism sending
+$x_0$ to $x_1$ to an isomorphism of their algebraic closures.
+
+Inductively suppose the shift is defined on $\acl(x_0,\ldots,x_{j-1})$
+onto $\acl(x_1,\ldots,x_j)$. Enlarge its domain to $\acl(x_0,\ldots,x_j)$.
+Send a transcendence basis for this extension to fresh elements independent
+over the entire enlarged domain. Extend over the algebraic part by the
+extension theorem for algebraic closures. Let $x_{j+1}$ be the image of
+$x_j$. Its conditional degree over $x_1,\ldots,x_j$ is $m-1$ by induction.
+The independent choice of the new basis ensures that this degree is
+unchanged when conditioning also on $x_0$. Indeed the new basis is algebraic
+over $x_1,\ldots,x_{j+1}$ and conversely generates $x_{j+1}$ up to algebraic
+extension over $x_1,\ldots,x_j$. This works with the empty basis when $m=1$.
+
+The union of these isomorphisms is an isomorphism between algebraically
+closed subfields. In a common algebraically closed extension of sufficiently
+large transcendence degree, extend it to an automorphism by matching
+transcendence bases of equal cardinality over the two subfields, then extending
+algebraically. Negative powers supply the negative indices. The degree
+formula follows by the chain rule and shift invariance. For a pair, forgetting
+intermediate labels cannot lower the conditional degree of the later point.
+\end{proof}
+
+Thus each pair in the sequence is generic over $k$ either in $X^2$ or on a
+divisor dominant over both factors. The pole graph of Lemma~\ref{lemma:8.1}
+is defined on every finite segment. A directed cycle would have a shortest
+one, with no chord. Use a vertex of that cycle as the distinguished parameter
+$i$ in the rational identity of Section~\ref{sec:polepath}. Its individual
+genericity suffices, so the cycle is impossible.
+
+\smallskip\noindent\emph{Independent two-step endpoints.}\enspace
+For paths choose $i$ generic over the entire sequence, in a larger field
+if necessary. If $x_0,x_2$ are independent over $k$, there is no pole
+between them in either direction, and a reverse consecutive edge would
+give a two-cycle. Hence $x_0,x_1,x_2$ form an induced path. Equation~\eqref{eq:6}
+gives $H_i(x_2,x_0)=0$. The point $x_2$ is still generic in $X$ over
+$\acl(i,x_0)$, contradicting Lemma~\ref{lem:return}.
+
+\subsection{The shared one-dimensional parameter}\label{sec:loci}
+
+Assume now that $\operatorname{trdeg}(x_0,x_2)=2m-1$. The two-step
+dependence has a particularly rigid form.
+
+\begin{lemma}[A common field of definition]\label{lem:common}
+There is an algebraically closed field $K_0$ of transcendence degree one over
+$k$, preserved setwise by $\sigma$ and contained in every $\acl(x_j)$.
+Write $V_j$ for the locus of $x_j$ on $X_{K_0}$ over $K_0$. Then $V_j$ is a
+prime divisor, $V_j=\sigma^j V_0$, and every finite choice of distinct labels
+is jointly generic on the product of its $V_j$ over $K_0$.
+\end{lemma}
+\begin{proof}
+Let $A_j=\acl(x_j)$. The locus $W$ of $x_2$ over $\acl(x_0,x_1)$
+has dimension $m-1$ by Lemma~\ref{lem:shift}. Its loci over $A_0$ and over
+$A_1$ separately have that same dimension, by the two-step assumption
+and consecutive genericity, respectively. Both are irreducible over
+algebraically closed fields and remain irreducible on extending scalars.
+Each contains $W$ after extension, hence equals $W$ by dimension.
+
+Fix a projective embedding over $k$. In each degree, write the vector space
+of homogeneous equations of $W$ in reduced row echelon form with the same
+monomial order. Scalar extension preserves this form and uniqueness forces
+all entries to lie in $A_0\cap A_1$. Finitely many degrees suffice to define
+$W$ by finite generation of its homogeneous ideal. Let $c$ be the resulting
+finite tuple of coefficients. If all belonged to $k$, the generic point
+$x_2$ of $X$ over $k$ would lie in a proper closed subset over $k$.
+Thus $\operatorname{trdeg}(c)\ge1$.
+
+For distinct indices $a,b$, any independent tuple of length $t$ common to
+$A_a,A_b$ can be extended to a transcendence basis of each. Taking their
+union gives $\operatorname{trdeg}(x_a,x_b)\le 2m-t$. The pair bound forces
+$t\le1$. Consequently $\operatorname{trdeg}(c)=1$. Since $W$ is defined
+over $\acl(c)$, we have
+\[
+ m\le\operatorname{trdeg}(c,x_2)
+   =1+\operatorname{trdeg}(x_2/c)\le 1+(m-1)=m.
+\]
+Thus $c\subseteq A_2$ as well. Intersections of algebraically closed
+subfields inside our overfield are algebraically closed. We conclude
+\[
+ K_0:=A_0\cap A_1=\acl(c)=A_1\cap A_2=\sigma(K_0).
+\]
+Shifting gives $K_0\subseteq A_j$ for every $j$.
+
+Each locus $V_j$ has dimension $m-1$ and is the shift of its predecessor.
+A segment of $a$ labels has degree $m+(a-1)(m-1)$ over $k$. Its algebraic
+closure contains $K_0$, leaving degree $a(m-1)$ over $K_0$. This equals the
+dimension of the product of the $a$ loci. Genericity on that product implies
+the assertion for any subtuple by projection. When $m=1$ all the $V_j$ are
+points, and the same dimension argument applies.
+\end{proof}
+
+\smallskip\noindent\emph{Repetition forces a cycle.}\enspace
+If any \(V_j\) repeats then the sequence of loci is periodic under the shift. An edge is a
+pole exactly according to the ordered pair of loci because the two points are independent over
+\(K_0\). Consecutive pole edges therefore produce a directed cycle of pole pairs, using one
+generic representative of each locus in a period. For a period of one, use two
+representatives, giving opposite pole edges. In dimension one the two representatives may have
+the same vertex parameter. Evaluation still takes place at the generic point of the diagonal
+divisor for two distinct labels. A shortest directed cycle has no chord, giving the
+contradiction above.
+
+Indeed, an extra arc between vertices of a shortest directed cycle would close a shorter cycle
+along the return segment. Thus Lemma~\ref{lemma:8.1} applies to the chosen cycle.
+
+\subsection{Excluding infinitely many distinct loci}\label{sec:density}
+Suppose the $V_j$ are all distinct. Keep the same $i$ chosen independently
+of the whole sequence. We use one algebraically closed field for every
+specialization in this last argument,
+\[
+                  K_*=\acl(K_0,x_0,i).
+\]
+For each $j\ne0$ the point $x_j$ remains generic on $(V_j)_{K_*}$.
+Indeed its conditional degree over $K_0,x_0$ is $m-1$ by
+Lemma~\ref{lem:common}. Adjoining the independent $i$ and taking algebraic
+closure preserve that degree. The divisors stay irreducible and distinct
+under extension from the algebraically closed field $K_0$. For $m=1$ a
+point is generic on its own zero-dimensional locus.
+
+\smallskip\noindent\emph{Finitely many displacements.}\enspace
+The polar divisor of $f$ on $X^2$ has finitely many components. At a
+pair of individually generic points only components dominant over both
+factors can occur. Fix the first coordinate at $x_0$. The generic fiber of
+each such component has dimension $(2m-1)-m=m-1$. Over $K_*$ it has
+finitely many irreducible components. If $x_0\to x_j$ is a pole, the
+corresponding fiber contains the generic point of $(V_j)_{K_*}$, and
+hence that whole divisor. Equality of dimensions makes the divisor one of
+these finitely many components. The same proof with the second coordinate
+fixed treats $x_j\to x_0$.
+
+By $\sigma$-invariance, the presence of a pole on $(x_a,x_b)$ depends
+only on $b-a$. Thus the set of nonzero pole displacements is finite and
+contains $1$. A displacement $-q<0$, together with $q$ steps of size one,
+would give a directed cycle. All displacements are consequently positive.
+
+\smallskip\noindent\emph{A dense set of endpoints.}\enspace
+Let $h$ be the largest displacement. For every $r\ge1$ the labels
+$x_0,x_h,\ldots,x_{rh}$ form an induced pole path. Any forward chord
+would have displacement greater than $h$, and no backward arc is possible.
+Lemma~\ref{lemma:8.1} gives
+\[
+                         H_i(x_{rh},x_0)=0 .
+\]
+Here $(x_{rh},i)$ and $(i,x_0)$ are generic in $X^2$ over $k$, so
+Lemma~\ref{lem:return} ensures that the evaluation is defined, even though
+$(x_{rh},x_0)$ need not be independent. In particular it is the \emph{same}
+rational function $H_i(y,x_0)$ on $X_{K_*}$ that vanishes at the generic
+point of every $(V_{rh})_{K_*}$.
+
+A nonzero rational function on an integral variety has only finitely many
+prime divisors of zeros. For example, restrict to a dense affine open on
+which it is regular. The zero set and the complement of the open each
+have only finitely many irreducible components, all proper. A divisor
+contained in one must itself be a component. Thus $H_i(y,x_0)$ vanishes
+identically, contrary to Lemma~\ref{lem:return}. This conclusion also holds
+over $K_*$ because the nonzero function over $\acl(i,x_0)$ stays nonzero
+after extension of constants.
+
+\smallskip\noindent\emph{The final contradiction.}\enspace
+There is therefore no moving pole. Section~\ref{sec:orders} now gives a separated expression
+for $f$. Substitution in~\eqref{eq:3} on the generic diagonal yields $(f(i,i)+d(i))^2=0$,
+contradicting Section~\ref{sec:pair}. This rules out the infinite array and proves existence
+of a finite $L$ for every fixed $d$.
+
+To summarize, a moving pole supplies walks with a unique surviving product. A kernel without
+moving poles has finite separated rank. In the latter case~\eqref{eq:3} forces the diagonal
+value that~\eqref{eq:1} prohibits. The two cases exhaust the rational formulas obtained in
+Section~\ref{sec:quadratic}.
+
+\begin{proposition}\label{proposition:8.2}
+There is no array satisfying the four properties of Proposition~\ref{proposition:6.1}.
+Consequently, for every fixed $d$ a finite derivative order suffices at all points faithful
+through that order.
+\end{proposition}

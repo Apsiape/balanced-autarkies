@@ -1,0 +1,416 @@
+{
+  "process": {
+    "compiler": "pdflatex"
+  },
+  "sources": [
+    {
+      "filename": "main.tex",
+      "usage": "toplevel"
+    },
+    {
+      "filename": "anc/check.sh",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/cube_lift.py",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/cube_lift.txt",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/depth8.py",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/depth8.txt",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/field_check.py",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/field_check.txt",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/lean/autarkies/Autarkies/Audit.lean",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/lean/autarkies/Autarkies/Basic.lean",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/lean/autarkies/Autarkies/Block.lean",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/lean/autarkies/Autarkies/BlockTest.lean",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/lean/autarkies/Autarkies/Cor42.lean",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/lean/autarkies/Autarkies/CubeSum.lean",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/lean/autarkies/Autarkies/Decomp.lean",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/lean/autarkies/Autarkies/Deletion.lean",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/lean/autarkies/Autarkies/Examples.lean",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/lean/autarkies/Autarkies/ForestSelection.lean",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/lean/autarkies/Autarkies/FormulaA.lean",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/lean/autarkies/Autarkies/Grouping.lean",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/lean/autarkies/Autarkies/IdentityB.lean",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/lean/autarkies/Autarkies/LeanFamilies.lean",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/lean/autarkies/Autarkies/Lemma44.lean",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/lean/autarkies/Autarkies/Lift.lean",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/lean/autarkies/Autarkies/LiftAlg.lean",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/lean/autarkies/Autarkies/LiftMain.lean",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/lean/autarkies/Autarkies/Matching.lean",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/lean/autarkies/Autarkies/Merge.lean",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/lean/autarkies/Autarkies/Minors.lean",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/lean/autarkies/Autarkies/Nonvanishing.lean",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/lean/autarkies/Autarkies/PaperWeights.lean",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/lean/autarkies/Autarkies/Random.lean",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/lean/autarkies/Autarkies/RandomRun.lean",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/lean/autarkies/Autarkies/Recognition.lean",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/lean/autarkies/Autarkies/Reverse.lean",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/lean/autarkies/Autarkies/SelfReduce.lean",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/lean/autarkies/Autarkies/SelfReduceMain.lean",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/lean/autarkies/Autarkies/Strict.lean",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/lean/autarkies/Autarkies/Theorem43.lean",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/lean/autarkies/Autarkies/Theorem45.lean",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/lean/autarkies/Autarkies/TheoremA.lean",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/lean/autarkies/Autarkies/TheoremBStatement.lean",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/lean/autarkies/Autarkies.lean",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/lean/autarkies/lake-manifest.json",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/lean/autarkies/lakefile.toml",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/lean/autarkies/lean-toolchain",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/lean/Guide.md",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/lean/hitting/Hitting/AppendixA.lean",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/lean/hitting/Hitting/AppendixADirect.lean",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/lean/hitting/Hitting/AppendixALower.lean",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/lean/hitting/Hitting/Audit.lean",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/lean/hitting/Hitting/BlockMinor.lean",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/lean/hitting/Hitting/Defs.lean",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/lean/hitting/Hitting/DualMinor.lean",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/lean/hitting/Hitting/Env.lean",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/lean/hitting/Hitting/Examples.lean",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/lean/hitting/Hitting/FinitePersist.lean",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/lean/hitting/Hitting/GF16.lean",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/lean/hitting/Hitting/Laplace.lean",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/lean/hitting/Hitting/LapMinor.lean",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/lean/hitting/Hitting/Lemma51.lean",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/lean/hitting/Hitting/Lemma52.lean",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/lean/hitting/Hitting/Lemma52Eq1.lean",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/lean/hitting/Hitting/Lemma53.lean",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/lean/hitting/Hitting/Lemma53Final.lean",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/lean/hitting/Hitting/Lemma53Main.lean",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/lean/hitting/Hitting/Lemma53Tau.lean",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/lean/hitting/Hitting/LocalCoords.lean",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/lean/hitting/Hitting/Minors.lean",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/lean/hitting/Hitting/Multiaffine.lean",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/lean/hitting/Hitting/Persistence.lean",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/lean/hitting/Hitting/Prop61.lean",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/lean/hitting/Hitting/Prop61Model.lean",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/lean/hitting/Hitting/Prop61Statement.lean",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/lean/hitting/Hitting/Ramsey.lean",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/lean/hitting/Hitting/RankMinors.lean",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/lean/hitting/Hitting/Section5.lean",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/lean/hitting/Hitting/Section51.lean",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/lean/hitting/Hitting/TheoremBStatement.lean",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/lean/hitting/Hitting/Ultra.lean",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/lean/hitting/Hitting/UpdateCoeff.lean",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/lean/hitting/Hitting/Walk.lean",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/lean/hitting/Hitting.lean",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/lean/hitting/lake-manifest.json",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/lean/hitting/lakefile.toml",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/lean/hitting/lean-toolchain",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/lean/MaximumSupport.lean",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/lean/nanoda.json",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/lean/targets.txt",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/lean/TheoremBBridge.lean",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/lean/verification.txt",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/lean/verify.py",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/matroid_section_check.py",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/matroid_section_check.txt",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/order_one.py",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/order_one.txt",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/pit_validate.py",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/pit_validate.txt",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/README.md",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/reductions.py",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/reductions.txt",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/SHA256SUMS",
+      "usage": "ignore"
+    }
+  ],
+  "texlive_version": "2025"
+}

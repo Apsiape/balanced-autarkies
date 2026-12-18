@@ -1,0 +1,2 @@
+Normalized signed families: 8192, feasible: 215.
+Both recognition reductions and all maximum supports agree with exhaustive search.

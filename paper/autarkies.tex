@@ -1,0 +1,298 @@
+\section{Recovering a maximum-support autarky}\label{sec:autarkies}
+We separate two tasks. The first finds a full model, or decides that none exists.
+The second uses a full-model routine to determine which variables any balanced
+autarky can use. This separation lets us prove the randomized result independently
+of the hitting set.
+
+\smallskip\noindent\emph{Recovering a full model from one successful evaluation
+per block.}\enspace
+Keep one nonzero value of $P$ for each block, together with the weights producing
+it. In one row at a time try retaining just one pair with its current weight,
+setting the other weights in that row to zero. Linearity in the weights of this
+row expresses the current value as the sum of these trials, so at least one
+trial remains nonzero. Formula~\eqref{eq:A} evaluates each trial directly.
+The weights need no longer have the special form used in the deterministic test.
+
+At the end every factor is a weighted disagreement. A nonzero sum implies that
+some assignment satisfies all the resulting binary XOR equations. Propagation,
+with the root fixed, recovers one. Assemble the blocks by the forest flips of
+Section~\ref{sec:blocks}. This costs polynomial time for fixed $k$.
+
+One way to obtain the required evaluations is the deterministic list of
+Section~\ref{sec:reciprocal}. Lemma~\ref{lemma:3.1}, identity~\eqref{eq:C}
+and Theorem~\ref{theorem:B} then make failure on every choice in one block
+an exact certificate of infeasibility. Another way is random evaluation, whose
+failure probability we bound in Theorem~\ref{thm:random}.
+
+\smallskip\noindent\emph{Excluding variables.}\enspace
+Call a family \emph{balanced-lean} if it has no nonempty balanced autarky on its occurring
+variables. A minimal unsatisfiable NAE family $C$ is balanced-lean. Otherwise combine an
+autarky touching $C$ with a model of the untouched proper subfamily. Those remaining rows use
+no assigned variable, so this would satisfy all of $C$.
+
+\begin{lemma}\label{lemma:4.1}
+For every balanced-lean family $C$, $\delta(C)=\ddf(C)$.
+\end{lemma}
+
+\begin{proof}
+Choose an inclusion-maximal subfamily $A$ attaining $\ddf(C)$. If $A\ne C$, every nonempty
+$J\subseteq C\setminus A$ satisfies
+\[
+ |J|-|V(J)\setminus V(A)|=\delta(A\cup J)-\delta(A)<0.
+\]
+Erase $V(A)$ from the remaining rows. The result is a nonempty strict family and has a full
+model by Lemma~\ref{lemma:2.1}. That model is a nonempty balanced autarky on $C$ disjoint from
+$A$, a contradiction.
+\end{proof}
+
+In particular a minimal unsatisfiable family has nonnegative deficiency. This is the
+inequality that keeps the parameter under control when we delete variables.
+
+\subsection{Deletion and the recognition problems}\label{sec:recognition}
+The following deletion procedure preserves the bound on maximum deficiency.
+
+\begin{proof}[Proof of Theorem~\ref{theorem:A} assuming Theorem~\ref{theorem:B}]
+While the current family is unsatisfiable, shrink a copy by single-row
+deletions to a minimal unsatisfiable family $C$. A single pass suffices,
+since a satisfiable deletion remains satisfiable after further deletions.
+Permanently exclude $V(C)$ from the assignment, delete $C$, and erase
+$V(C)$ from all remaining rows. Then discard empty rows, which no assignment
+can touch. Keep separate labels for coincident nonempty rows. An initially
+empty row can itself form $C$, in which case no variable is excluded.
+For the full-model task we use the initial test and its witness.
+
+No balanced autarky of the current family can touch $C$, by the preceding minimality argument.
+Conversely, an autarky of the shortened rows lifts without changing any of its bits, since the
+erased variables stay unassigned. For any retained labels $J$, the new deficiency is
+\[
+               \delta_{\rm new}(J)=\delta(C\cup J)-\delta(C)\le k
+\]
+by Lemma~\ref{lemma:4.1}. This proves the invariant even though erasing arbitrary variables
+could increase maximum deficiency.
+
+At termination take a full model of the remaining rows and assign all remaining isolated
+variables arbitrarily. Every excluded variable was proved impossible for every balanced
+autarky, by induction through the restrictions. Hence this output has maximum support. There
+are at most $|F|+1$ rounds, including the final successful test. Each needs
+one initial query and at most $|F|$ deletion queries, hence at most
+$(|F|+1)^2$ queries in all. Recover a model only for the final successful
+test. All other steps take polynomial time for fixed $k$.
+\end{proof}
+
+\smallskip\noindent\emph{Quasi-maximality and support.}\enspace
+If deleting the rows touched by an autarky leaves a balanced-lean family, the
+autarky is called \emph{quasi-maximal}. The output above has this property,
+since an autarky of the remainder could be appended to it. Conversely, suppose
+we are given a quasi-maximal autarky. No other autarky can use a variable still
+occurring in the remainder, since restricting to the remaining variables would
+give an autarky there. Assign the unused variables outside that remainder
+arbitrarily. All rows containing them already have both values. This gives
+maximum support, so the two search tasks have the same polynomial-time status.
+
+\smallskip\noindent\emph{Complement-invariant formulas.}\enspace
+Handle the empty clause first. It rules out a full model and gives minimal
+unsatisfiability exactly when it is the only clause. For autarkies or leanness
+discard it, as it cannot be touched. This can only decrease the clause count.
+For each remaining pair of complementary clauses retain one representative.
+An ordinary autarky satisfies every touched clause by an assigned literal.
+Satisfying both members of a touched pair means exactly that its representative
+already has both literal values. The resulting signed family therefore has the
+same autarkies and the same residual problem under deletion of touched pairs.
+
+If there are $c$ nonempty clauses on $n$ variables, the reduced deficiency
+$c/2-n$ equals the ordinary deficiency of the representatives. Taking unions of
+pairs gives equality also for the corresponding maxima. Distinct pairs on the
+same variable set are kept separate. This proves the complement-invariant
+form of Conjecture 14.12.5.
+
+\newpage
+\subsection{Sign patterns and further consequences}\label{sec:signpattern}
+We first apply Theorem~\ref{theorem:A} to the full row rank problem for sign patterns.
+
+\begin{corollary}\label{corollary:4.2}
+For fixed $k$, one can decide in deterministic polynomial time whether every realization of an
+$n\times(n+k)$ sign pattern has full row rank. Otherwise one can output a rank-deficient
+integer realization with entries of magnitude at most $n$.
+\end{corollary}
+
+\begin{proof}
+Let $A$ have entries $0,\pm1$. A realization is a real matrix with exactly these signs. A
+pattern that forces full row rank is an L-matrix. If the support graph has no matching
+covering all rows, every maximal minor vanishes by determinant expansion. Return $A$ itself.
+The empty row set is trivial.
+
+Otherwise use rows as variables and columns as signed constraints. A matching covering the
+variables leaves just $k$ columns unmatched, so every subfamily has deficiency at most $k$. A
+nonzero left kernel vector of any realization gives a nonempty balanced autarky by the signs
+of its nonzero coordinates. In any touched column, a sum of nonzero terms can vanish only if
+both signs occur.
+
+Conversely, let $v\in\{0,\pm1\}^n$ encode a nonempty balanced autarky, taking zero at
+unassigned variables and interpreting bit $x_i$ as $(-1)^{x_i}$. For column $j$, let $p,q$
+count positive and negative products $v_iA_{ij}$. If the column is touched both counts are
+positive. Multiply the positive-product entries of $A$ by $q$ and the negative-product entries
+by $p$, leaving all others unchanged. Its dot product with $v$ becomes $pq-qp=0$. Untouched
+columns already contribute zero. This gives the desired integer realization. Use
+Theorem~\ref{theorem:A} to decide whether such a $v$ exists.
+\end{proof}
+
+\smallskip\noindent\emph{Two recognition consequences.}\enspace
+Write $\delta(F)=|F|-|V(F)|$ for the deficiency of the \emph{whole} signed
+family. For complementary pairs use the whole-family reduced deficiency
+$c/2-n$. For each fixed $k\ge0$, Theorem~\ref{theorem:A} gives two recognition
+algorithms at whole-family deficiency $k$, or with $k$ as an upper bound.
+
+We use the formulations of Kleine Büning and Kullmann \cite[Chapter 14, pp.~622--624]{handbook}. The two recognition problems fix the deficiency of the whole family. The search problem fixes the maximum over subfamilies. Section~\ref{sec:reverse} proves the converse reductions for the signed formulations, allowing queries at smaller parameter values.
+
+All three conjectures ask for polynomial-time solvability. Conjectures
+14.12.1 and 14.12.2 \cite[p.~622]{handbook} concern the
+“MINIMAL UNSATISFIABILITY PROBLEM” and the “AUTARKY EXISTENCE PROBLEM”,
+respectively, both with “bounded reduced deficiency”. Conjecture 14.12.5
+\cite[p.~623]{handbook} concerns the “QUASI-MAXIMAL AUTARKY PROBLEM”
+with “bounded maximal reduced deficiency”. The first edition states the
+same problems as Conjectures 11.12.1, 11.12.2 and 11.12.5, respectively.
+
+\begin{itemize}
+\item \emph{Minimal unsatisfiability.}
+If $\ddf(F)>\delta(F)$, minimal unsatisfiability is impossible by
+Lemma~\ref{lemma:4.1}. Otherwise decide the family and each single-row
+deletion, all with maximum deficiency at most $k$. A quasi-maximal
+autarky decides full satisfiability by whether it touches every row.
+An empty row is never touched. For complementary pairs, deleting one ordinary
+clause admits a model precisely when deleting its representative admits
+an NAE model. In the reverse direction complement the entire assignment,
+if necessary, to satisfy the surviving member of the pair.
+\item \emph{Autarky existence.} A nontrivial autarky exists exactly when leanness fails.
+The same strict inequality rules out leanness by Lemma~\ref{lemma:4.1}.
+Otherwise the quasi-maximal autarky has empty support exactly when the
+family is balanced-lean. Corollary~\ref{corollary:4.2} also gives the
+rectangular matrix formulation and its integer witness.
+\end{itemize}
+Both recognition algorithms inherit the dependence of the polynomial
+exponent on $k$. Conjecture 14.12.3 on fixed-parameter tractability remains open.
+
+\subsection{An independent randomized algorithm}\label{sec:random}
+\begin{theorem}\label{thm:random}
+Fix $k\ge0$ and $0<\varepsilon<1$. On $\ddf(F)\le k$ one can find a full
+model with one-sided error and return a valid balanced autarky whose support
+is maximum with probability at least $1-\varepsilon$. For $n\times(n+k)$
+sign patterns one can detect failure of the L-matrix property with one-sided
+error, returning the integer witness of Corollary~\ref{corollary:4.2}.
+The time is polynomial in the input length and $\log(1/\varepsilon)$ for fixed
+$k$. These assertions use no hitting-set theorem.
+\end{theorem}
+
+\begin{proof}
+Put $m=|F|$ and choose a binary field of size $Q\ge 2\max(1,m)$, the smallest
+power of two that suffices. Such a field can be built by exhaustive testing of
+monic polynomials of degree $\log_2 Q$. For one full-model trial take independent
+uniform pair weights in every block and evaluate by~\eqref{eq:A}. A feasible
+family fails with probability at most $m/Q\le 1/2$ by the degree bound of
+Section~\ref{sec:cube}. Success yields an actual model by the extraction above.
+No infeasible input can pass.
+
+Use the deletion procedure with $B=(m+1)^2$ as a cap on the number of calls.
+There is one initial test per round, at most $m$ trial deletions per round,
+and at least one row removed in every unsuccessful round. One pass through
+the rows suffices for shrinking, since satisfiability is hereditary.
+For each call make $T=\lceil\log_2(B/\varepsilon)\rceil$ independent
+trials. Give the $j$th call its own random seed. Up to the first wrong answer,
+its input is exactly the $j$th input on the error-free run. For each such input
+the fraction of bad seeds is at most $2^{-T}$. Hence at most a fraction
+$B\,2^{-T}\le\varepsilon$ of all seed vectors produce a first error. This
+argument allows the calls to be adaptive. Only weights for pairs actually
+used by a call need to be generated.
+
+For a worst-case time bound, check the maximum deficiency before each call.
+If the bound is exceeded, an alleged core is empty, the call budget is
+exhausted, or final verification fails, return the empty autarky for the
+support task. None of these events occurs on a correct history. Verify the
+output on the original family in every case. Thus validity is unconditional,
+and maximum support holds with probability at least $1-\varepsilon$.
+Verifying the partial assignment alone does not verify optimality.
+
+For sign patterns first do the deterministic matching test. Otherwise use
+the support procedure, accepting failure of full row rank only upon a verified
+nonzero support and the resulting integer realization. An L-matrix can never
+be rejected. For square inputs this is the sign-nonsingularity test.
+\end{proof}
+
+\subsection{Reverse reductions at fixed deficiency}\label{sec:reverse}
+The recognition consequences above have converses. The main point is to
+split a family without requiring two independently chosen models to agree on
+their common variables.
+
+\begin{lemma}[Splitting at a maximum]\label{lem:split}
+Let $A\subseteq F$ attain $\ddf(F)$ and put $H=F\setminus A$.
+Then $\ddf(H)=0$, and $F$ has a full model if and only if $A$ and $H$ each
+have a full model.
+\end{lemma}
+\begin{proof}
+For $J\subseteq H$, the inequality $\delta(A\cup J)\le\delta(A)$ gives
+$|V(J)\setminus V(A)|\ge |J|$. This proves the deficiency statement. By
+Hall's theorem, assign to each row of $H$ a distinct variable outside $V(A)$,
+called its owner.
+
+Start with the model of $A$ and mark its variables fixed. Whenever an
+unprocessed row of $H$ meets the fixed set, choose such a variable and set
+the owner's literal to the opposite value. Mark the owner fixed and the
+row processed. The owner was free because owners are distinct and outside
+$V(A)$. Each processed row now has two permanently opposite literals.
+When the process stops, all remaining rows avoid the fixed set. Copy the
+unused values from the model of $H$. Restriction proves the converse.
+\end{proof}
+
+\newpage
+\begin{theorem}\label{thm:equiv}
+The following assertions, each quantified over every fixed nonnegative $k$,
+are equivalent under deterministic polynomial-time oracle reductions.
+\begin{enumerate}
+\item Recognize minimal NAE-unsatisfiability at $\delta(F)=k$.
+\item Recognize balanced leanness at $\delta(F)=k$.
+\item Decide NAE satisfiability at $\ddf(F)\le k$.
+\item Compute a quasi-maximal balanced autarky at $\ddf(F)\le k$.
+\end{enumerate}
+For each fixed bound $k$, the reductions may query instances at any level $0,\ldots,k$. Thus the equivalence concerns polynomial-time algorithms for all fixed levels. The polynomial exponent may depend on $k$.
+\end{theorem}
+\begin{proof}
+The fourth assertion implies the first three by the preceding recognition and
+support arguments. To prove either of the first two implies the third, handle
+empty rows directly. For satisfiability queries discard repeated rows and
+duplicates up to complementation. This preserves the models and cannot increase
+maximum deficiency.
+
+Put $d=\ddf(F)$. When $d=0$ and $F$ is strict, answer yes by
+Lemma~\ref{lemma:2.1}. Otherwise find an inclusion-minimal nonempty $A$
+attaining $d$. For $d>0$ greedily delete rows as long as the maximum is
+preserved. For $d=0$ delete as long as non-strictness is preserved. These
+tests are polynomial by matching. In either case $A$ itself attains $d$, since
+a smaller nonempty maximizer would have survived one more deletion.
+
+If $d>0$, each single-row deletion of $A$ has maximum deficiency at most
+$d-1$. Decide them recursively. An unsatisfiable deletion rules out a model
+of $F$. For $d=0$ every proper subfamily of $A$ is strict, so recursion on
+deletions is unnecessary. We have now reduced to the case where every proper
+subfamily of $A$ is satisfiable. Then $A$ is unsatisfiable precisely when it
+is minimally unsatisfiable, and also precisely when it is balanced-lean.
+Indeed a model gives a nonempty autarky, and a nonempty autarky extends by a
+model of the untouched proper subfamily. Thus either recognition oracle at
+whole-family deficiency $d$ decides $A$.
+
+It remains to decide $H=F\setminus A$ independently by Lemma~\ref{lem:split}.
+At level zero this just peels off disjoint nonempty sets of rows. At a
+positive level there are at most $|F|$ calls at lower levels and one level-zero
+remainder. Induction on the fixed bound gives polynomial time.
+
+Finally the third assertion yields a model on any satisfiable family.
+Fix a maximum incidence matching. Shorten one row at a time to a pair of
+literals while preserving feasibility, trying only pairs containing its
+matched variable if there is one. Some pair works, since in any current
+model the matched literal has an opposite literal. In an unmatched row any
+disagreeing pair works. The fixed matching survives every trial. Since it was maximum to begin
+with, $|F|-\nu$ cannot increase. Keep row labels in the matching, even if
+a decision query discards duplicates. At the end solve the pair equations
+by propagation. The deletion procedure now gives maximum support. This proves
+the fourth assertion.
+\end{proof}
+
+\goodbreak

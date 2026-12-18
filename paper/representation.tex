@@ -1,0 +1,220 @@
+\section{Rational representation of the array}\label{sec:pair}
+The goal is to express $Z_{ij}$ as a rational function of the two independent vertex
+parameters. At first we allow one formula for $i<j$ and another for $i>j$. A function is
+\emph{separated} if it is a finite sum of products of a function of its first argument with a
+function of its second.
+
+For one anchor set $A$ write $K=K_i^a$. For $j\ne i$ in the remaining interval put $u=Z_{ij}$,
+$v=Z_{ji}$ and
+\[
+ p(i,j)=\sum_{a\in A}K_{ia}Z_{aj},\quad
+ q(i,j)=\sum_{a\in A}Z_{ja}K_{ai},\quad
+ r(i,j)=\sum_{a,c\in A} Z_{ja}K_{ac}Z_{cj}.
+\]
+Here $i,j$ in function arguments also denote their individual parameter tuples. Each of
+$p,q,r$ is a finite sum of separated products, meaning functions of the form $g(i)h(j)$.
+Equation~\eqref{eq:2} gives
+\[
+ uv+pv+qu+r=0,\qquad p(i,i)=q(i,i)=d(i),\qquad r(i,i)=d(i)^2. \tag{3}\label{eq:3}
+\]
+The last equality is the remaining diagonal equation at $i$, using characteristic two.
+
+\begin{lemma}[Diagonal obstruction]\label{lemma:7.1}
+A separated formula for one order direction cannot agree with the actual diagonal.
+\end{lemma}
+
+
+\begin{proof}
+No separated expression $F(i,j)$ valid for $Z_{ij}$ in one order direction can have
+$F(i,i)=d(i)$. In a shortest separated expression of length $s$, the $s$ functions on either
+side are linearly independent over $k$. Their evaluations at $s$ independent generic points
+give invertible matrices, since independent functions admit independent evaluation vectors.
+Choose $s$ labels to the left and $s$ to the right of a central label $i$. The crossing block
+in that direction has rank $s$, but adding $i$ to both sides could not increase the rank if
+$F(i,i)=d(i)$. This violates~\eqref{eq:1}, also when $s=0$.
+\end{proof}
+
+\smallskip\noindent\emph{Intersecting the pair equations.}\enspace
+Use~\eqref{eq:3} for both anchor sets and with $i,j$ exchanged. Subtracting equations cancels
+$uv$. If two independent linear equations result, the pair is rational in the two tuples. With
+one independent equation, intersect its line with~\eqref{eq:3}. If the line lies in the curve,
+the curve must factor as $(u+p)(v+q)=0$, and the line specifies $u=p$ or $v=q$. Either
+violates the diagonal obstruction. Otherwise there are at most two algebraic choices, in a
+common extension of degree at most two.
+Here equality to $p$ or $q$ for even one increasing pair would propagate to all increasing
+pairs by order indiscernibility, as the formulas use only fixed witnesses and prime-field
+operations. The exceptional case of no nonzero differences is handled next.
+
+\subsection{When the pair equations coincide}\label{sec:boundedrank}
+If all differences vanish, in particular $p_1(i,j)=p_2(i,j)$ for the two disjoint anchor sets.
+For a fixed $i$, this gives a nontrivial linear dependence of rows from $A_1\cup A_2$
+restricted to arbitrarily many middle columns $j$. It is nontrivial since each group by itself
+takes value $Z_{ii}\ne0$ at $j=i$. We may use columns on one side of $i$ only. Compute the
+following ranks in the original rational order, using common sufficiently long middle blocks
+for submodularity.
+
+\smallskip\noindent\emph{A direction of bounded rank.}\enspace
+For $u$ left and $v$ right rows define $r(u,v)$ to be their rank on sufficiently many
+intervening columns, disjoint from both row sets. Finite ranks depend only on the three sizes
+and stabilize as the column count increases. If ranks in both order directions were unbounded,
+$r(u,0)=u$ and $r(0,v)=v$ for every $u,v$. In fact adding one more row in the same position
+relative to all columns gives increments of zero or one, nonincreasing by submodularity and
+homogeneity. Once an increment is zero it stays zero.
+For fixed $v$, if $r(u,v)<u+v$ then some increment in the left row count was zero, so
+$r(u',v)$ would be bounded for all $u'$. This contradicts $r(u',0)=u'$. Thus the dependence
+just found forces bounded rank in at least one direction.
+
+\smallskip\noindent\emph{Rational recovery in that direction.}\enspace
+Suppose for example that the increasing direction has rank bound $s$ attained on a crossing
+block $Z[L,R]$ with $|L|=|R|=s$. Take these additional labels on either side of a fresh
+smaller interval. Inside it, for $i<j$,
+\[
+ Z_{ij}= Z[i,R]\, Z[L,R]^{-1}\, Z[L,j].
+\]
+This follows by adjoining row $i$ and column $j$ and using the same bound. Use the zero
+expression if $s=0$. Repeat the independent tuple selection of Section~\ref{sec:generic}
+including these extra anchors. This separated expression differs from $p(i,j)$ by the diagonal
+obstruction. Hence~\eqref{eq:3} solves uniquely for the reverse entry. A decreasing rank bound
+works with the roles reversed. This proves the desired rational description in this case.
+
+The added labels can be chosen in the original dense order before taking a new sequence. All
+equalities of the rational coefficients of~\eqref{eq:3} on increasing pairs are prime-field
+tests on a fixed order pattern after denominators are cleared. Hence the equalities that led
+to this case still hold on the smaller interval. If both order directions have bounded rank,
+it suffices to use either one.
+
+\subsection{Separating the fields of two vertices}\label{sec:fields}
+In the degree-two case from Section~\ref{sec:pair}, a purely inseparable solution becomes
+rational after adjoining square roots of the separate vertex parameters, since the base
+constants are perfect. For a separable quadratic, one must check whether the roots already
+belong to the compositum of the individual algebraic closures. We prove they do.
+
+\begin{lemma}[Intersection of the pair fields]\label{lem:intersection}
+For a finite set of independent generic points $x_i$ over algebraically closed $k$, let
+$E_i=\acl(k(x_i))$ inside the ambient field. For an unordered pair $i,j$ put
+$F_{ij}=\acl(k(x_i,x_j))$. Let $L$ be the field generated by the $E_h$ and all $F_{ab}$ except
+$F_{ij}$. Then
+\[
+  F_{ij}\cap L=E_i E_j. \tag{4}\label{eq:4}
+\]
+\end{lemma}
+\begin{proof}[Proof of~\eqref{eq:4}]
+Write an element of the intersection as a rational expression in finitely many elements from
+the other fields. Regard $F_{ij}$ as fixed and let the other vertices vary on their product
+variety over it. These remaining vertices are independent generics over $F_{ij}$. The
+expression uses a finite algebraic extension of the function field of this product.
+Take a nonempty affine chart. Invert a nonzero element of its coordinate ring so all finitely
+many chosen elements, and the inverses of all denominators used, are integral over the
+localized ring. This is possible by clearing denominators in monic algebraic equations. For
+each chosen element keep also a nonzero polynomial equation involving only its own one or two
+vertex tuples as parameters. By further localization preserve a nonzero leading coefficient
+for each of these equations.
+
+Here are the two details that ensure a simultaneous specialization. Write the
+product of the functions inverted on the affine chart as $\sum_\nu c_\nu g_\nu$,
+where the $c_\nu\in F_{ij}$ are linearly independent over $k$ and the $g_\nu$
+are regular over $k$. At least one $g_\nu$ is nonzero. Its nonvanishing open
+contains a $k$-point by the Nullstellensatz. At this point the product cannot
+vanish. Evaluation therefore defines a map of the localized ring onto $F_{ij}$
+fixing its constants. Adjoin all the integral generators simultaneously.
+Lying over \cite[Theorem 5.10]{am} gives a prime above the evaluation ideal, with residue
+field a finite extension of $F_{ij}$. As $F_{ij}$ is algebraically closed
+this field is $F_{ij}$ itself. All identities persist and every selected
+denominator is still a unit.
+
+An element from another pair now satisfies a nonzero polynomial over $k$,
+$k(x_i)$ or $k(x_j)$, by the preserved leading coefficient. Its value belongs
+to $E_iE_j$. The same holds for the individual fields, while the element
+of $F_{ij}$ on the left was fixed. This gives one inclusion. The other
+follows from $E_i,E_j\subseteq F_{ij}\cap L$.
+\end{proof}
+
+\smallskip\noindent\emph{Consequence.}\enspace
+A quadratic not split over $E_i E_j$ cannot split over $L$, since a root there would belong to
+the intersection in~\eqref{eq:4}. In the separable case its conjugation can therefore be
+applied while keeping all other pair data and every individual vertex datum fixed. This is a
+field statement about the displayed algebraic data. We do not require that such conjugation
+preserve any chosen order of the labels.
+
+\subsection{Eliminating a quadratic choice}\label{sec:quadratic}
+Suppose the separable quadratic pair does not split over the separate algebraic closures. This
+condition is uniform on the generic ordered pairs by the fixed rational equations and
+independence of the tuples. Both directed entries change under conjugation. Indeed if one were
+fixed,~\eqref{eq:3} would solve for the other unless the fixed entry were $p$ or $q$, which is
+excluded by the diagonal obstruction.
+
+\smallskip\noindent\emph{A mixed difference.}\enspace
+Take $i<j<\ell$ and differentiate~\eqref{eq:3} in a fresh diagonal increment at $\ell$, using
+its rational witness formula. This derivative is a valid identity by
+Proposition~\ref{proposition:6.1}. The terms from the two entries are
+\[
+  (v+q) Z_{i\ell} Z_{\ell j} + (u+p) Z_{j\ell} Z_{\ell i}.
+\]
+\smallskip\noindent\emph{The field on which the differences act.}\enspace
+Write $E=E_i E_j E_\ell$ and $Q_{ab}=E(Z_{ab},Z_{ba})$ for the three
+unordered pairs. Let $\Omega=Q_{ij}Q_{i\ell}Q_{j\ell}$.
+For each pair $ab$ let $M_{ab}$ be the compositum of the other two
+$Q$'s. It is contained in the field $L$ of Lemma~\ref{lem:intersection}
+with $ab$ omitted. The quadratic for $ab$ remains irreducible over
+$M_{ab}$, since a root there would already be in $E_aE_b$ by~\eqref{eq:4}.
+A separable quadratic contains its other root, and the line relation expresses
+the second entry in terms of the first. Hence $\Omega/M_{ab}$ is quadratic
+and has a unique nonidentity involution $\tau_{ab}$. It fixes $M_{ab}$
+pointwise. In particular $\tau_{i\ell}$ and $\tau_{j\ell}$ commute. On each
+of the three generating fields one is the identity and the other preserves
+that field. No automorphism of the entire ambient algebraic closure is needed.
+
+Put $\Delta_{ab}=1+\tau_{ab}$. The undifferentiated $p,q,r$ and all anchor
+data lie in $E$. Consider the remaining terms $p'v+q'u+r'$ in the differentiated
+equation. In differentiating a rational expression, the derivative is a
+sum of terms each containing just one differentiated initial entry. Its
+other factors, including inverse powers of the pivot determinant, are fixed
+by both involutions, as are $u,v\in Q_{ij}$. The possible differentiated
+entries, with $a,b$ fixed labels, are
+\[
+\begin{array}{c|c|c}
+\text{entry}&\text{derivative at }\ell&\text{field containing the derivative}\\ \hline
+ Z_{ab}&Z_{a\ell} Z_{\ell b}& E\\
+ Z_{ia},\, Z_{ai}& Z_{i\ell} Z_{\ell a},\, Z_{a\ell} Z_{\ell i}&Q_{i\ell}\\
+ Z_{ii}&Z_{i\ell} Z_{\ell i}&Q_{i\ell}\\
+ Z_{ja},\, Z_{aj}& Z_{j\ell} Z_{\ell a},\, Z_{a\ell} Z_{\ell j}&Q_{j\ell}
+\end{array}
+\]
+The analogous diagonal entry at $j$ also lies after differentiation in
+$Q_{j\ell}$. Each summand is therefore fixed by at least one of the two
+involutions. The commuting mixed difference kills every such summand.
+
+On a product of one factor from each varying pair the mixed difference
+is the product of the two separate differences. Consequently
+\[
+ (v+q)\Delta_{i\ell}Z_{i\ell}\,\Delta_{j\ell}Z_{\ell j}
+ +(u+p)\Delta_{j\ell}Z_{j\ell}\,\Delta_{i\ell}Z_{\ell i}=0 .
+\]
+All four differences are nonzero. Division gives $v+q=c(u+p)$ with
+$c\in M_{ij}^{\times}$. But~\eqref{eq:3} now gives
+$c(u+p)^2=r+pq\in M_{ij}$. In characteristic two the square map on a
+field is injective. Thus the nontrivial $M_{ij}$-conjugation would have to
+fix $u$, contradicting separability and irreducibility. This excludes a
+quadratic choice outside the separate vertex closures.
+
+\smallskip\noindent\emph{Uniformizing the choice.}\enspace
+Work first with a single pair of independent generic points. Both entries
+and, in the separable case, their conjugates now belong to the compositum of
+the two separate algebraic closures. Each rational expression uses finitely
+many elements algebraic over the respective one-vertex fields. Identify
+both one-vertex fields with an abstract copy of $k(X)$ and take one finite
+extension containing all the elements required in either position. This
+also suffices for the purely inseparable case, since taking square roots of a
+rational expression in two tuples only requires square roots of the separate
+coordinates and coefficients.
+
+Replace $X$ by a normal projective model of this finite extension and choose
+a lift of each generic point. The lifted points are still independent generics
+by finiteness. On any ordered pair of lifts all displayed solutions remain
+solutions by genericity on the product, and distinct solutions remain distinct.
+There are at most two, so the actual pair of entries is among them. Color
+each increasing pair by its choice. Infinite Ramsey gives an infinite
+subsequence with one choice. We have obtained rational functions
+$F_+(x,y),F_-(x,y)$ for $Z_{ij}$ according as $i<j$ or $i>j$, in row and
+column order. The diagonal is still $d(x_i)$ and need not be the restriction
+of either formula.

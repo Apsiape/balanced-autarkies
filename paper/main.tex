@@ -1,0 +1,101 @@
+\pdfoutput=1
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.08in]{geometry}
+\usepackage{booktabs,array,enumitem,microtype,xcolor,tikz}
+\usetikzlibrary{arrows.meta,decorations.pathreplacing}
+\usepackage[font=small,labelfont=bf,margin=1.5em]{caption}
+\captionsetup{labelsep=period}
+\setlength{\textfloatsep}{18pt plus 4pt minus 2pt}
+\setcounter{tocdepth}{1}
+\usepackage[unicode,colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\definecolor{blueink}{HTML}{245587}
+\definecolor{umber}{HTML}{99431B}
+\hypersetup{
+  pdftitle={Deterministic polynomial-time algorithms for balanced autarkies of bounded maximum deficiency},
+  pdfauthor={Nidhal Mghirbi and Seth Douglas},
+  bookmarksnumbered=true
+}
+\setlength{\emergencystretch}{1.5em}
+\setlist{leftmargin=*,topsep=4pt,itemsep=3pt,parsep=0pt}
+\setcounter{secnumdepth}{2}
+\clubpenalty=10000
+\widowpenalty=10000
+\raggedbottom
+
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\newcommand{\FF}{\mathbb F}
+\newcommand{\ddf}{\delta^*}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\acl}{\operatorname{acl}}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\one}{\mathbf{1}}
+
+\tikzset{
+  vertex/.style={circle,draw=black,fill=white,minimum size=6.4mm,
+    inner sep=1pt,font=\small,line width=.5pt},
+  first/.style={vertex,draw=blueink,fill=blueink!6,line width=.65pt},
+  second/.style={vertex,rectangle,rounded corners=1.3pt,draw=umber,
+    fill=umber!7,line width=.65pt},
+  ar/.style={-{Stealth[length=1.9mm,width=1.38mm]},line width=.58pt},
+  aa/.style={ar,draw=blueink,line width=1.03pt},
+  bb/.style={ar,draw=umber,dash pattern=on 3pt off 2pt,line width=.95pt},
+  lab/.style={font=\footnotesize,inner sep=1.1pt},
+  tag/.style={font=\footnotesize,inner sep=1.1pt}
+}
+
+\title{\vspace{-2.5em}Deterministic polynomial-time algorithms for\\
+balanced autarkies of bounded maximum deficiency}
+\author{\begin{tabular}{@{}c@{\qquad}c@{}}
+Nidhal Mghirbi & Seth Douglas\\[-1pt]
+\small\href{https://orcid.org/0009-0005-6534-1118}{0009-0005-6534-1118} &
+\small\href{https://orcid.org/0009-0007-4708-3252}{0009-0007-4708-3252}
+\end{tabular}\\[3pt]\normalsize\href{https://finite.works}{finite.works}}
+\date{\normalsize December 2026\vspace{-.9em}}
+\begin{document}
+\maketitle
+\begin{abstract}
+\hyphenpenalty=10000 \exhyphenpenalty=10000
+How many variables can a partial assignment fix while giving every clause it touches both a true and a false literal? We find such a balanced autarky of maximum support in deterministic polynomial time whenever each subfamily has at most a fixed number of clauses more than variables. This resolves Conjecture 14.12.5 of Kleine Büning and Kullmann in the second edition of the Handbook of Satisfiability (2021), and establishes the polynomial-time recognition statements of Conjectures 14.12.1 and 14.12.2. The algorithm extends the known zero case to every fixed positive bound. It also decides whether a rectangular sign pattern with a fixed number of extra columns forces full row rank. For each solution, a tree isolates a term in a weighted polynomial so that it survives cancellation. Random evaluation gives a one-sided test for satisfiability. For a deterministic test we show that varying a bounded number of diagonal entries around a suitable point detects every nonzero linear combination of the relevant minors.
+\end{abstract}
+\begin{center}\small
+The language models Claude Opus 5.5, Claude Fable 5.2, GPT-6.2 Sol and GPT-6.2 Astra assisted with this work. The authors take responsibility for every claim (see \hyperref[method]{How this work was done}).
+\par Archive, programs and Lean sources: \href{https://doi.org/10.5281/zenodo.25136261}{doi:10.5281/zenodo.25136261}.\\ The main results were first deposited there on 13 December 2026.
+\end{center}
+\noindent{\small\textit{Keywords}\quad Balanced autarkies, not-all-equal satisfiability, deficiency, sign patterns, hitting sets\par
+\noindent\textit{2020 MSC}\quad 68R07, 68Q25, 15A15\par}
+{\small
+\let\contentskip\addvspace
+\renewcommand{\addvspace}[1]{\contentskip{.24em plus 1pt}}
+\tableofcontents}
+\clearpage
+\input{introduction}
+\input{forests}
+\input{polynomial}
+\input{autarkies}
+\input{center}
+\input{array}
+\input{representation}
+\input{poles}
+\input{effective}
+\clearpage
+\input{discussion}
+\appendix
+\input{order-one}
+\clearpage
+\input{example}
+\clearpage
+\input{checks}
+\clearpage
+\input{formal}
+\clearpage
+{\small\input{references}}
+\end{document}

@@ -1,0 +1,45 @@
+\section{An eight-variable example with no zero minors}\label{sec:dense}
+For $d=2$, even a point preserving every inverse minor can require derivatives of order eight.
+This is a bound for a guarantee at \emph{every} faithful point. An algorithm choosing its
+point adaptively might use a smaller order.
+
+\smallskip\noindent\emph{An exact finite example.}\enspace
+Take $K=\FF_2[z]/(z^{16}+z^{12}+z^3+z+1)$. Encode a polynomial in $z$ of degree below $16$ by
+an integer with bit $i$ equal to the coefficient of $z^i$. Use the following $D$ over $K$.
+{\small\setlength{\arraycolsep}{4pt}
+\[
+\begin{pmatrix}
+39387&43551&40889&27584&19065&36559&8268&57674\\
+2458&60256&31822&19656&19777&57083&56195&40418\\
+34807&17250&8160&122&32452&32746&17495&8503\\
+20083&39337&55389&16078&12379&59283&28084&5341\\
+39498&39534&44949&64088&14306&11324&50064&59613\\
+62940&32216&63556&59729&24535&52407&10643&20818\\
+18894&42881&58620&43998&62513&54541&15120&52072\\
+39207&8852&41173&50565&23163&18352&8486&38717
+\end{pmatrix}
+\]}
+All $12{,}870$ square minors, including the empty one, are nonzero. By Jacobi's identity the
+point $t=0$ therefore preserves every minor of $(D+\diag t)^{-1}$.
+
+\smallskip\noindent\emph{Rank certificate.}\enspace
+For row and column sets $R,C$ of equal size at least six, take the coefficient row of
+$\det(D+\diag t)[R,C]$. By determinant expansion in characteristic two, the entry in the
+column for $T\subseteq [8]$ is
+\[
+ A_{(R,C),T}=
+ \begin{cases}
+ \det D[R\setminus T,C\setminus T],&T\subseteq R\cap C,\\
+ 0,&\text{otherwise}.
+ \end{cases}
+\]
+This $849\times256$ matrix has rank $255$. Appending the unit row at $T=[8]$ leaves its rank
+unchanged. Deleting the column of degree eight lowers the rank to $254$.
+The script \texttt{depth8.py} in the ancillary files checks the field by
+tracing all powers of $z$, computes the minors by Laplace expansion and verifies both ranks by
+elimination, including the rank with the last column omitted. The main theorem and Appendix~\ref{sec:depth} are independent of this computation.
+
+\smallskip\noindent\emph{Consequence.}\enspace
+The span contains $t_1t_2\cdots t_8$. At zero, every derivative through order seven vanishes
+for this polynomial. In particular one cannot simply replace the compactness bound by $2d$ or
+$2d+1$ in the algorithm with arbitrary faithful point.

@@ -1,0 +1,106 @@
+\section{Clauses, forests and blocks}\label{sec:forests}
+As usual, a clause contains at most one literal per variable. We call it a signed
+not-all-equal (NAE) row $i$ with variable set $V(i)$. Literal $v$ has value
+$\ell_{iv}=x_v+s_{iv}$, where $x_v,s_{iv}\in\FF_2$ and $s_{iv}=1$ denotes negation. A model
+gives both values in every row. We use labelled rows, so even identical rows can be counted
+separately. Empty rows or rows of width one immediately preclude a full model. Empty rows are
+irrelevant to autarkies since they cannot be touched.
+
+\smallskip\noindent\emph{Two uses of matching.}\enspace
+Let $\delta(J)=|J|-|V(J)|$. The incidence bipartite graph has a vertex for each row, a vertex
+for each variable and edges for membership. Write $\nu$ for its maximum matching size. Hall's
+theorem, with extra variables adjacent to every row, gives
+\[
+               \ddf(F)=|F|-\nu.
+\]
+Indeed the fewest extra variables needed to cover all rows is both sides of this equality.
+Call $F$ \emph{strict} if $|V(J)|\ge |J|+1$ for every nonempty $J$. This can be tested by
+checking row coverage first in the original graph and then after forbidding each variable in
+turn. Keep all row labels in these tests.
+
+\begin{lemma}[Forest selection]\label{lemma:2.1}
+For every row of a strict family, give a connected graph on its variables. We can select one
+edge per row so that all chosen edges form a forest, in deterministic polynomial time.
+\end{lemma}
+
+\begin{proof}
+Shrink one row at a time, preserving both connectivity and strictness.
+For a row $i$ of size at least three, choose two leaves $u,v$ of a spanning
+tree of its graph. Either leaf can be removed while keeping the induced
+graph connected. We claim that at least one removal preserves strictness.
+
+Call a nonempty subfamily $J$ tight if $|V(J)|=|J|+1$.
+If removing $u$ from $i$ fails, some tight $J_u$ contains $i$ and has
+no other row containing $u$. A failure for $v$ gives $J_v$ likewise.
+Their intersection $K$ contains $i$. Submodularity gives
+\[
+ |V(K)|+|V(J_u\cup J_v)|\le |V(J_u)|+|V(J_v)|.
+\]
+Strictness forces equality and makes $K$ tight. Yet both $u$ and $v$ are
+private to $i$ in $K$. If $K=\{i\}$, then $|V(K)|\ge3$. Otherwise strictness
+on $K\setminus\{i\}$ gives $|V(K)|\ge |K|+2$. Both contradict tightness.
+
+Test the two removals by matching and repeat. At the end each row is an
+edge. A cycle, including a pair of parallel edges, would have as many
+edges as vertices, contrary to strictness. The number of removals is at
+most the initial number of incidences.
+\end{proof}
+
+\smallskip\noindent\emph{Why literal pairs are enough.}\enspace
+With all pairs available, impose $\ell_{iu}+\ell_{iv}=1$ on each selected edge $uv$. These are
+consistent XOR equations on a forest. Thus every strict family is satisfiable. Conversely, in
+a given model the pairs of opposite literals form a connected complete bipartite graph in each
+row. The lemma still applies when we insist that all selected pairs disagree in that model.
+
+\subsection{Isolating the excess rows}\label{sec:blocks}
+Start with one block per variable. A row is \emph{internal} if its variables lie in one block
+and \emph{crossing} otherwise. Project each crossing row to the set of blocks it meets. At
+this stage we use just the supports.
+
+\smallskip\noindent\emph{Merge rule.}\enspace While the projected crossing family fails
+strictness, shrink it by row deletions to an inclusion-minimal violating family $J$. Merge the
+blocks it meets. Strictness is hereditary, so greedy deletion suffices. Figure~\ref{fig:2}
+shows a merge.
+
+If $J$ touches $b$ blocks, then $b\le |J|$. No single crossing row can violate strictness.
+Deleting one row therefore leaves a nonempty strict family touching at least $|J|$ blocks. It
+follows that $b=|J|$, and by Lemma~\ref{lemma:2.1} all but one row of $J$ can supply a tree on
+the merged blocks.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \xx/\txt in {0/{A},2.1/{B},4.2/{C}} {
+\node[first,minimum size=9mm] (\txt) at (\xx,0) {$\txt$};}
+\draw[line width=1.1pt,blueink] (A)--node[above,lab]{$i$}(B)--node[above,lab]{$j$}(C);
+\draw[umber,thick,dashed] (A) to[bend right=30]node[below,lab]{$h$} (C);
+\draw[ar] (5.38,0)--node[above,lab]{merge}(7.08,0);
+\draw[draw=black!45,fill=white,rounded corners=10pt] (7.76,-1.1) rectangle (12.86,1.1);
+\foreach \xx/\txt in {8.3/{A},10.3/{B},12.3/{C}} {
+\node[first,minimum size=8mm] (m\txt) at (\xx,0) {$\txt$};}
+\draw[line width=1.1pt,blueink] (mA)--node[above,lab]{$i$}(mB)--node[above,lab]{$j$}(mC);
+\node[lab,text=umber] at (10.3,-.73) {extra row $h$};
+\node[tag] at (2.1,1.47) {Three crossing rows};
+\node[tag] at (10.3,1.47) {One block with a tree};
+\end{tikzpicture}
+\caption{The three projected rows together violate strictness. Rows $i,j$ join the trees already inside $A,B,C$. The remaining row $h$ still has to be satisfied.}\label{fig:2}
+\end{figure}
+
+\goodbreak
+\begin{lemma}\label{lemma:2.2}
+Assume that $F$ has no empty row and $\ddf(F)\le k$. On termination, every block with $r+1$ variables contains $r$ designated primary rows that
+support a spanning tree of pairs. Its number of other internal rows is at most $k+1$.
+\end{lemma}
+
+\begin{proof}
+Initially each tree is empty. At a merge lift every edge of the tree on the $b$ blocks to two
+original variables in the corresponding row. The lifted edges join the old trees into a tree.
+The new row labels were crossing, so none was used earlier. For the final block the deficiency
+bound allows at most $r+1+k$ internal rows. Subtract $r$.
+\end{proof}
+
+Every merge reduces the number of blocks. At termination the crossing rows are strict on the
+blocks. Given one model per block, choose a forest of block pairs for those rows. For each
+edge select one literal at each end. Requiring the two to disagree imposes a single XOR on the
+two block flips. Solve on the forest and complement entire blocks accordingly. Internal NAE
+constraints survive, so the block problems can be solved independently.
